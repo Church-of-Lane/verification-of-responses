@@ -1,0 +1,29 @@
+Model: gemma4:e4b   Prompt: v3   Run: 2026-11-23 14:36:41
+
+===== Full test set: 3704 messages (spam: 2016, ham: 1688) =====
+               pred spam  pred ham
+  actual spam       1853       163
+   actual ham         23      1665
+Accuracy          : 0.9498   (invalid answers count as wrong)
+Precision         : 0.9877
+Recall            : 0.9191
+F1 score          : 0.9522
+Specificity       : 0.9864
+Balanced accuracy : 0.9528
+Invalid           : 0
+Time              : 0.27 s per message
+Prompt            : 413 tokens on average (num_ctx = 8192)
+
+===== Human evaluation subset: 20 messages (spam: 11, ham: 9) =====
+               pred spam  pred ham
+  actual spam         10         1
+   actual ham          1         8
+Accuracy          : 0.9000   (invalid answers count as wrong)
+Precision         : 0.9091
+Recall            : 0.9091
+F1 score          : 0.9091
+Specificity       : 0.8889
+Balanced accuracy : 0.8990
+Invalid           : 0
+Time              : 0.27 s per message
+Prompt            : 415 tokens on average (num_ctx = 8192)
