@@ -1,0 +1,33 @@
+{
+  "version": "v3",
+  "tuned": "lstm_units",
+  "VOCAB_SIZE": 20000,
+  "SEQ_LEN": 128,
+  "EMBED_DIM": 128,
+  "dropout": 0.3,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "max_epochs": 10,
+  "lstm_units": 128,
+  "patience": 3,
+  "seed": 211,
+  "epochs_run": 5,
+  "best_epoch": 2,
+  "parameters": 2823425,
+  "train_seconds": 536.2,
+  "train": {
+    "loss": 0.012091942131519318,
+    "accuracy": 0.9991130820399113,
+    "precision": 0.9988031119090365,
+    "recall": 0.9988031119090365,
+    "f1": 0.9988031119090365
+  },
+  "val": {
+    "loss": 0.07649412006139755,
+    "accuracy": 0.9827012641383899,
+    "precision": 0.9766606822262118,
+    "recall": 0.9766606822262118,
+    "f1": 0.9766606822262118
+  },
+  "trained": "2026-12-01 13:57"
+}

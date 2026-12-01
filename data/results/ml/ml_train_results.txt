@@ -1,0 +1,10 @@
+Deep learning hyperparameter search: lstm_units (everything else fixed). Train and validation only.
+Fixed: VOCAB_SIZE=20000, SEQ_LEN=128, EMBED_DIM=128, dropout=0.3, batch_size=64, learning_rate=0.001, max_epochs=10, early-stopping patience=3
+Training set n=4510, validation set n=1503. Metrics are for the kept (lowest validation loss) epoch, threshold 0.5, spam = positive.
+
+Version  lstm_units    params best ep epochs  time s  tr loss  tr acc   tr F1 val loss val acc   val P   val R  val F1
+v1               32   2601281       3      6     104   0.0067  0.9996  0.9994   0.0641  0.9847  0.9855  0.9731  0.9792
+v2               64   2658945       3      6     181   0.0056  0.9991  0.9988   0.0765  0.9814  0.9871  0.9623  0.9745
+v3              128   2823425       2      5     536   0.0121  0.9991  0.9988   0.0765  0.9827  0.9767  0.9767  0.9767
+
+Chosen by validation F1 (ties: lower validation loss): v1 (lstm_units = 32, val F1 = 0.9792)

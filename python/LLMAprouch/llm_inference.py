@@ -1,125 +1,47 @@
-"""Run the chosen prompt (v3 from llm_harness.py) on the test set.
+"""Inference for the LLM approach with the final prompt.
 
-    python llm_inference.py                 -> full test set (ground_truth.csv):
-                                               writes data/llm_eval.csv and llm_final_results.txt
-    python llm_inference.py sample FILE.csv -> predict every message in FILE.csv (label,text)
+    python llm_inference.py                   # predicts the message in data/sample.csv
+    python llm_inference.py "some text"       # predicts the given text
+    python llm_inference.py --eval            # full test set + human subset (about 7 minutes)
+    python llm_inference.py --prompt v4 ...   # use another prompt version than FINAL_VERSION
 
-The prompt is only run ONCE on the test set. Labels are not used for predicting,
-only afterwards to compute the final metrics.
+The prompts, model and settings are the ones in llm_harness.py, so what is evaluated here is
+exactly what was developed there. FINAL_VERSION is the prompt chosen on the validation set
+(see data/results/llm/prompt_log_val.txt) - set it after running the harness.
+
+--eval saves every response as it goes (data/results/llm/responses/<version>_test.jsonl), so a
+stopped run continues where it left off. It writes (in data/results/)
+    llm_eval.csv          label,text   predictions for the full test set, same order as
+                          ground_truth.csv; unparseable answers are written as INVALID (= wrong)
+    llm/llm_results.txt   metrics with 95% intervals, confusion matrices, timing, example mistakes
 """
+import argparse
 import csv
 import json
+import random
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
-import ollama
+from llm_harness import MODEL, OPTIONS, PROMPTS, SAVE, check_ollama, predict, read_csv
+
+FINAL_VERSION = "v3"          # set to the version that wins on validation
 
 DATA = Path(__file__).resolve().parent.parent.parent / "data"
+RESULTS = DATA / "results"
+OUT = RESULTS / "llm"
 TEST_DATA = DATA / "ground_truth.csv"
-HUMAN_DATA = DATA / "human.csv"                       # human evaluation subset (part of the test set)
-LLM_EVAL = DATA / "llm_eval.csv"                      # predictions, same format as symbolic_eval.csv
-SAVE = DATA.parent / "eval" / "test_harness"          # raw responses go here as v3_test.jsonl
-RESULTS_FILE = Path(__file__).resolve().parent / "llm_final_results.txt"
-
-MODEL = "gemma4:e4b"
-VERSION = "v3"
-
-# copied unchanged from llm_harness.py, PROMPTS["v3"]
-PROMPT = """
-    <task>
-    Classify the text below, which is different type of messages into spam and ham;
-    </task>
-
-    <labels>
-    spam: unsolicited messages trying to get money, personal details, clicks or replies,
-          such as prize or lottery claims, scams, phishing, fake account warnings and
-          promotional or premium-rate offers
-    ham: normal messages between people or from services the person actually uses,
-         including casual texts with slang or abbreviations
-    </labels>
-
-    <examples>
-    <example_1>
-    Good afternoon, my love ! Any job prospects ? Are you missing me ? What do you do ? Are you being lazy and bleak, hmmm ? Or happy and filled with my love ?
-    Answer: ham
-    </example_1>
-
-    <example_2>
-    u ingest a secret admirer who is looking 2 make contact with u-find out who they r*reveal who cerebrate ur so special-call on 0905809458
-    Answer: spam
-    </example_2>
-
-    <example_3>
-    Please protect yourself from e-threats. YES bank never asks for sensitive information like Passwords,ATM/SMS PIN thru email. Never share your password with anybody.
-    Answer: ham
-    </example_3>
-
-    <example_4>
-    dear customer your pyatm wallet has constitute booked and hold your amount please complete your kyc contact customer care 6299257179
-    Answer: spam
-    </example_4>
-    </examples>
-
-    <message>
-    {text}
-    </message>
-
-    Answer with exactly one of the labels.
-    """
-
-LABELS = ["spam", "ham"]
-
-SCHEMA = {
-    "type": "object",
-    "properties": {"answer": {"type": "string", "enum": LABELS}},
-    "required": ["answer"],
-}
-
-OPTIONS = {
-    "temperature": 0,
-    "seed": 0,
-    "num_ctx": 8192,
-}
+HUMAN_DATA = DATA / "human.csv"
+SAMPLE_PATH = DATA / "sample.csv"
+LLM_EVAL = RESULTS / "llm_eval.csv"
+N_EXAMPLES = 5
+SEED = 211
 
 
-def read_csv(path):
-    with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
-
-
-def check_ollama():
-    """Stop with a clear message if the Ollama server isn't running or the model is missing."""
-    try:
-        names = [m.model for m in ollama.list().models]
-    except Exception as e:
-        sys.exit(f"Can't reach Ollama ({e}). Start the Ollama app (or run 'ollama serve') and try again.")
-    if MODEL not in names:
-        sys.exit(f"Model {MODEL} not found. Run: ollama pull {MODEL}")
-
-
-def predict(message):
-    """Fill one message into the prompt, ask the model, parse the answer (None = invalid)."""
-    start = time.perf_counter()
-    response = ollama.chat(
-        model=MODEL,
-        messages=[{"role": "user", "content": PROMPT.replace("{text}", message)}],
-        format=SCHEMA,
-        options=OPTIONS,
-        think=False,
-    )
-    seconds = time.perf_counter() - start
-    try:
-        answer = json.loads(response.message.content)["answer"]
-    except (json.JSONDecodeError, KeyError, TypeError):
-        answer = None
-    return (answer if answer in LABELS else None), response, seconds
-
-
-def get_setup():
+def get_setup(version):
     """Everything that affects the outputs. If any of it changes, the run starts over."""
-    return {"model": MODEL, "version": VERSION, "options": OPTIONS, "schema": SCHEMA,
-            "prompt": PROMPT, "think": False}
+    return {"model": MODEL, "version": version, "options": OPTIONS, "prompt": PROMPTS[version], "think": False}
 
 
 def load_done(path, setup):
@@ -133,14 +55,14 @@ def load_done(path, setup):
     return []
 
 
-def run_test(rows):
-    """Predict every test message, saving each response to v3_test.jsonl as it goes."""
-    path = SAVE / f"{VERSION}_test.jsonl"
-    setup = get_setup()
+def run_test(version, rows):
+    """Predict every test message, saving each response as it goes."""
+    path = SAVE / f"{version}_test.jsonl"
+    setup = get_setup(version)
     done = load_done(path, setup)
     ids = [row["id"] for row in rows]
     if [r["id"] for r in done] != ids[:len(done)]:
-        done = []                                    # saved file doesn't match these rows
+        done = []
     if not done:
         SAVE.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
@@ -151,19 +73,18 @@ def run_test(rows):
     if done:
         print(f"Continuing from message {len(done) + 1} (found {len(done)} saved in {path.name})")
 
-    # Look before you run: the exact prompt for the first message
-    print(f"\n===== {VERSION}: exact prompt for {rows[0]['id']} =====")
-    print(PROMPT.replace("{text}", rows[0]["text"]))
+    print(f"\n===== {version}: exact prompt for {rows[0]['id']} =====")
+    print(PROMPTS[version].replace("{text}", rows[0]["text"]))
     print("=====")
 
     results = list(done)
     start = time.perf_counter()
     with open(path, "a", encoding="utf-8") as f:
         for i, row in enumerate(rows[len(done):], start=len(done) + 1):
-            answer, response, seconds = predict(row["text"])     # only the text is sent
+            answer, response, seconds = predict(PROMPTS[version], row["text"])
             record = {
                 "id": row["id"],
-                "prediction": answer,                            # None = invalid answer
+                "prediction": answer,
                 "raw": response.message.content,
                 "seconds": round(seconds, 2),
                 "prompt_tokens": response.prompt_eval_count,
@@ -178,86 +99,102 @@ def run_test(rows):
     return results
 
 
-def write_llm_eval(rows, results):
-    """Same format and order as ground_truth.csv / symbolic_eval.csv: label,text.
-    Invalid answers are written as INVALID and must count as wrong in eval.py."""
+def report(title, labels, preds, records, metrics, wilson, bootstrap_f1):
+    m = metrics(labels, preds)
+    acc = wilson(m["TP"] + m["TN"], m["n"])
+    rec = wilson(m["TP"], m["TP"] + m["FN"])
+    spec = wilson(m["TN"], m["TN"] + m["FP"])
+    f1 = bootstrap_f1(labels, preds)
+    seconds = sum(r["seconds"] for r in records) / len(records)
+    tokens = sum(r["prompt_tokens"] for r in records) / len(records)
+    return [f"===== {title}: {m['n']} messages (spam: {labels.count('spam')}, ham: {labels.count('ham')}) =====",
+            "               pred spam  pred ham",
+            f"  actual spam  {m['TP']:>9}  {m['FN']:>8}",
+            f"   actual ham  {m['FP']:>9}  {m['TN']:>8}",
+            f"Accuracy          : {m['accuracy']:.4f}   95% CI [{acc[0]:.3f}, {acc[1]:.3f}]",
+            f"Precision         : {m['precision']:.4f}",
+            f"Recall            : {m['recall']:.4f}   95% CI [{rec[0]:.3f}, {rec[1]:.3f}]",
+            f"Specificity       : {m['specificity']:.4f}   95% CI [{spec[0]:.3f}, {spec[1]:.3f}]",
+            f"F1 score          : {m['f1']:.4f}   95% CI [{f1[0]:.3f}, {f1[1]:.3f}] (bootstrap)",
+            f"Balanced accuracy : {m['balanced_acc']:.4f}",
+            f"Invalid           : {m['invalid']}   (counted as wrong)",
+            f"Time              : {seconds:.2f} s per message",
+            f"Prompt            : {tokens:.0f} tokens on average (num_ctx = {OPTIONS['num_ctx']})",
+            ""]
+
+
+def examples(rows, preds):
+    """A few random false positives and false negatives from the test set."""
+    rng = random.Random(SEED)
+    out = []
+    for kind, true, pred in (("False positives (ham called spam)", "ham", "spam"),
+                             ("False negatives (spam called ham)", "spam", "ham")):
+        idx = [i for i, row in enumerate(rows) if row["label"] == true and preds[i] == pred]
+        out.append(f"===== {kind}: {len(idx)} in total, {min(N_EXAMPLES, len(idx))} random examples =====")
+        for i in sorted(rng.sample(idx, min(N_EXAMPLES, len(idx)))):
+            out.append(f"  {rows[i]['text'][:160]}")
+        out.append("")
+    return out
+
+
+def evaluate(version):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "algorithmicAprouch"))
+    from eval import bootstrap_f1, metrics, wilson     # same metric code as the final evaluation
+    tools = (metrics, wilson, bootstrap_f1)
+
+    rows = read_csv(TEST_DATA)
+    for i, row in enumerate(rows):
+        row["id"] = f"test_{i}"
+    results = run_test(version, rows)
+    preds = [r["prediction"] or "INVALID" for r in results]
+
+    RESULTS.mkdir(parents=True, exist_ok=True)
     with open(LLM_EVAL, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["label", "text"])
-        for row, r in zip(rows, results):
-            writer.writerow([r["prediction"] or "INVALID", row["text"]])
-    print(f"\nWrote {len(results)} predictions to {LLM_EVAL}")
+        w = csv.writer(f)
+        w.writerow(["label", "text"])
+        w.writerows(zip(preds, (row["text"] for row in rows)))
 
-
-def metrics_text(title, labels, preds, seconds, tokens):
-    """Lab 5 metrics with spam as the positive class. Invalid answers count as wrong."""
-    TP = sum(l == "spam" and p == "spam" for l, p in zip(labels, preds))
-    TN = sum(l == "ham" and p == "ham" for l, p in zip(labels, preds))
-    FP = sum(l == "ham" and p == "spam" for l, p in zip(labels, preds))
-    FN = sum(l == "spam" and p == "ham" for l, p in zip(labels, preds))
-    invalid = sum(p is None for p in preds)
-    n = len(labels)
-
-    def div(a, b): return a / b if b else 0.0
-    precision, recall = div(TP, TP + FP), div(TP, TP + FN)
-    specificity = div(TN, TN + FP)
-    lines = [
-        f"===== {title}: {n} messages (spam: {labels.count('spam')}, ham: {labels.count('ham')}) =====",
-        f"{'':>13}{'pred spam':>11}{'pred ham':>10}",
-        f"{'actual spam':>13}{TP:>11}{FN:>10}",
-        f"{'actual ham':>13}{FP:>11}{TN:>10}",
-        f"Accuracy          : {div(TP + TN, n):.4f}   (invalid answers count as wrong)",
-        f"Precision         : {precision:.4f}",
-        f"Recall            : {recall:.4f}",
-        f"F1 score          : {div(2 * precision * recall, precision + recall):.4f}",
-        f"Specificity       : {specificity:.4f}",
-        f"Balanced accuracy : {(recall + specificity) / 2:.4f}",
-        f"Invalid           : {invalid}",
-        f"Time              : {sum(seconds) / n:.2f} s per message",
-        f"Prompt            : {sum(tokens) / n:.0f} tokens on average (num_ctx = {OPTIONS['num_ctx']})",
-    ]
-    return "\n".join(lines)
-
-
-def final_evaluation(rows, results):
-    """Metrics on the full test set and on the human evaluation subset, printed and saved."""
     human_texts = {r["text"] for r in read_csv(HUMAN_DATA)}
-    full = [(row, r) for row, r in zip(rows, results)]
-    human = [(row, r) for row, r in full if row["text"] in human_texts]
+    human = [k for k, row in enumerate(rows) if row["text"] in human_texts]
+    out = [f"LLM approach: {MODEL}, prompt {version}, temperature {OPTIONS['temperature']}. Positive class = spam.",
+           f"Run: {datetime.now():%Y-%m-%d %H:%M}", ""]
+    out += report("Test set", [row["label"] for row in rows], preds, results, *tools)
+    out += report(f"Human subset ({len(human)} test messages)", [rows[k]["label"] for k in human],
+                  [preds[k] for k in human], [results[k] for k in human], *tools)
+    out += ["Example mistakes below are from the test set, for the failure analysis.", ""]
+    out += examples(rows, preds)
 
-    blocks = [f"Model: {MODEL}   Prompt: {VERSION}   Run: {time.strftime('%Y-%m-%d %H:%M:%S')}"]
-    for title, pairs in [("Full test set", full), ("Human evaluation subset", human)]:
-        blocks.append(metrics_text(
-            title,
-            [row["label"] for row, _ in pairs],
-            [r["prediction"] for _, r in pairs],
-            [r["seconds"] for _, r in pairs],
-            [r["prompt_tokens"] for _, r in pairs],
-        ))
-    text = "\n\n".join(blocks) + "\n"
+    text = "\n".join(out)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "llm_results.txt").write_text(text + "\n", encoding="utf-8")
+    sys.stdout.reconfigure(errors="replace")
     print("\n" + text)
-    with open(RESULTS_FILE, "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"Saved final evaluation to {RESULTS_FILE}")
+    print(f"Wrote {LLM_EVAL} and {OUT / 'llm_results.txt'}")
 
 
-def predict_sample(path):
-    """Predict each message in a small CSV (e.g. the one-row test sample)."""
-    for row in read_csv(path):
-        answer, _, seconds = predict(row["text"])
-        print(f"{answer or 'INVALID':<7} ({seconds:.1f} s)  {row['text']}")
+def predict_one(version, text=None):
+    """Print the prediction for the given text, or for the message in sample.csv."""
+    truth = None
+    if text is None:
+        row = read_csv(SAMPLE_PATH)[0]
+        text, truth = row["text"], row["label"]
+    answer, _, seconds = predict(PROMPTS[version], text)
+    print(f"Model     : {MODEL}, prompt {version}")
+    print(f"Message   : {text}")
+    print(f"Prediction: {answer or 'INVALID'}   ({seconds:.1f} s)")
+    if truth is not None:
+        print(f"True label: {truth}")
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("text", nargs="*", help="message to classify (default: data/sample.csv)")
+    ap.add_argument("--eval", action="store_true", help="full test set + human subset")
+    ap.add_argument("--prompt", default=FINAL_VERSION, choices=list(PROMPTS),
+                    help=f"prompt version (default: {FINAL_VERSION})")
+    args = ap.parse_args()
     check_ollama()
-    if len(sys.argv) == 3 and sys.argv[1] == "sample":
-        predict_sample(sys.argv[2])
-    elif len(sys.argv) == 1:
-        rows = read_csv(TEST_DATA)
-        for i, row in enumerate(rows):
-            row["id"] = f"test_{i}"
-        results = run_test(rows)
-        write_llm_eval(rows, results)
-        final_evaluation(rows, results)
+    if args.eval:
+        evaluate(args.prompt)
     else:
-        sys.exit(__doc__)
+        predict_one(args.prompt, " ".join(args.text) if args.text else None)

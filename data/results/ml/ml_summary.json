@@ -1,0 +1,105 @@
+{
+  "best_version": "v1",
+  "selected_by": "validation F1",
+  "versions": {
+    "v1": {
+      "version": "v1",
+      "tuned": "lstm_units",
+      "VOCAB_SIZE": 20000,
+      "SEQ_LEN": 128,
+      "EMBED_DIM": 128,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "max_epochs": 10,
+      "lstm_units": 32,
+      "patience": 3,
+      "seed": 211,
+      "epochs_run": 6,
+      "best_epoch": 3,
+      "parameters": 2601281,
+      "train_seconds": 104.3,
+      "train": {
+        "loss": 0.006738550029695034,
+        "accuracy": 0.9995565410199556,
+        "precision": 1.0,
+        "recall": 0.9988031119090365,
+        "f1": 0.9994011976047905
+      },
+      "val": {
+        "loss": 0.06414442509412766,
+        "accuracy": 0.9846972721224219,
+        "precision": 0.9854545454545455,
+        "recall": 0.9730700179533214,
+        "f1": 0.9792231255645891
+      },
+      "trained": "2026-12-01 13:44"
+    },
+    "v2": {
+      "version": "v2",
+      "tuned": "lstm_units",
+      "VOCAB_SIZE": 20000,
+      "SEQ_LEN": 128,
+      "EMBED_DIM": 128,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "max_epochs": 10,
+      "lstm_units": 64,
+      "patience": 3,
+      "seed": 211,
+      "epochs_run": 6,
+      "best_epoch": 3,
+      "parameters": 2658945,
+      "train_seconds": 181.2,
+      "train": {
+        "loss": 0.005566987209022045,
+        "accuracy": 0.9991130820399113,
+        "precision": 0.9994008388256441,
+        "recall": 0.9982046678635548,
+        "f1": 0.9988023952095808
+      },
+      "val": {
+        "loss": 0.07649311423301697,
+        "accuracy": 0.9813705921490352,
+        "precision": 0.9871086556169429,
+        "recall": 0.9622980251346499,
+        "f1": 0.9745454545454545
+      },
+      "trained": "2026-12-01 13:47"
+    },
+    "v3": {
+      "version": "v3",
+      "tuned": "lstm_units",
+      "VOCAB_SIZE": 20000,
+      "SEQ_LEN": 128,
+      "EMBED_DIM": 128,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "max_epochs": 10,
+      "lstm_units": 128,
+      "patience": 3,
+      "seed": 211,
+      "epochs_run": 5,
+      "best_epoch": 2,
+      "parameters": 2823425,
+      "train_seconds": 536.2,
+      "train": {
+        "loss": 0.012091942131519318,
+        "accuracy": 0.9991130820399113,
+        "precision": 0.9988031119090365,
+        "recall": 0.9988031119090365,
+        "f1": 0.9988031119090365
+      },
+      "val": {
+        "loss": 0.07649412006139755,
+        "accuracy": 0.9827012641383899,
+        "precision": 0.9766606822262118,
+        "recall": 0.9766606822262118,
+        "f1": 0.9766606822262118
+      },
+      "trained": "2026-12-01 13:57"
+    }
+  }
+}

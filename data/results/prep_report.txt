@@ -1,0 +1,22 @@
+
+== Original, cleaned and final data
+                                    n    spam     ham   % spam    % ham
+original (3 datasets merged)    25763   13541   12222    52.6%    47.4%
+after exact-duplicate removal   18279   10073    8206    55.1%    44.9%
+final (templates removed)        7517    2785    4732    37.0%    63.0%
+
+Removed 0 empty texts and 7484 exact duplicates (0 texts dropped for appearing with both labels): 18279 left.
+Removed 10762 template copies (Jaccard >= 0.8): 1205 templates had 2+ copies (largest 500 copies), each kept once. 7517 distinct messages left.
+
+== Splits (stratified by label, seed 211)
+                                    n    spam     ham   % spam    % ham
+train (60.0% of final)           4510    1671    2839    37.1%    62.9%
+val (20.0% of final)             1503     557     946    37.1%    62.9%
+test (20.0% of final)            1504     557     947    37.0%    63.0%
+
+== Human subset vs. full test set (representativeness)
+                                    n    spam     ham   % spam    % ham
+test set                         1504     557     947    37.0%    63.0%
+human subset                       50      19      31    38.0%    62.0%
+
+Wrote train.csv, val.csv, ground_truth.csv, human.csv, human_sheet.csv, sample.csv to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data

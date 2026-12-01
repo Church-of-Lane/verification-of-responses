@@ -1,0 +1,15 @@
+Prompt log on 200 val messages (100 spam, 100 ham). Model gemma4:e4b, temperature 0. Invalid answers count as wrong. Positive class = spam.
+Run: 2026-12-01 14:14
+
+version  change                                  acc   prec  recall     F1  invalid  s/msg  tokens  fixes  breaks
+v0       baseline (label names only)           0.925  0.870   1.000  0.930        0   0.28     104      0       0
+v1       CONTROL: v0, label order swapped      0.935  0.885   1.000  0.939        0   0.29     104      2       0
+v2       v0 + label definitions                0.960  0.926   1.000  0.962        0   0.34     167      7       0
+v3       v2 + 4 few-shot examples              0.985  0.971   1.000  0.985        0   0.35     398     12       0
+v4       v3 + disguised-spam warning           0.985  0.971   1.000  0.985        0   0.42     482     12       0
+
+fixes / breaks = messages this version gets right / wrong that v0 got wrong / right.
+v1 vs. v0: fixes ['val_1246', 'val_449']; breaks -
+v2 vs. v0: fixes ['val_913', 'val_1246', 'val_1397', 'val_646', 'val_133', 'val_88', 'val_449']; breaks -
+v3 vs. v0: fixes ['val_732', 'val_1064', 'val_724', 'val_913', 'val_1246', 'val_1397', 'val_646', 'val_4', 'val_133', 'val_88', 'val_871', 'val_449']; breaks -
+v4 vs. v0: fixes ['val_732', 'val_1064', 'val_724', 'val_913', 'val_1246', 'val_1397', 'val_646', 'val_4', 'val_133', 'val_88', 'val_871', 'val_449']; breaks -

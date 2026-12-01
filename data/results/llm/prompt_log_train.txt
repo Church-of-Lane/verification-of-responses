@@ -1,0 +1,15 @@
+Prompt log on 50 train messages (25 spam, 25 ham). Model gemma4:e4b, temperature 0. Invalid answers count as wrong. Positive class = spam.
+Run: 2026-12-01 14:08
+
+version  change                                  acc   prec  recall     F1  invalid  s/msg  tokens  fixes  breaks
+v0       baseline (label names only)           0.960  0.926   1.000  0.962        0   1.90     105      0       0
+v1       CONTROL: v0, label order swapped      0.980  0.962   1.000  0.980        0   0.21     105      1       0
+v2       v0 + label definitions                0.980  0.962   1.000  0.980        0   0.22     168      1       0
+v3       v2 + 4 few-shot examples              0.960  0.960   0.960  0.960        0   0.26     399      1       1
+v4       v3 + disguised-spam warning           0.980  0.962   1.000  0.980        0   0.30     483      1       0
+
+fixes / breaks = messages this version gets right / wrong that v0 got wrong / right.
+v1 vs. v0: fixes ['train_4266']; breaks -
+v2 vs. v0: fixes ['train_4266']; breaks -
+v3 vs. v0: fixes ['train_4266']; breaks ['train_3163']
+v4 vs. v0: fixes ['train_4266']; breaks -

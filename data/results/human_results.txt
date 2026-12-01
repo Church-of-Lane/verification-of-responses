@@ -1,0 +1,24 @@
+Human baseline: 50 test messages (spam: 19, ham: 31). Positive class = spam.
+Run: 2026-12-01 13:37   Sources: human_base_line.xlsx
+
+===== Kirill =====
+               pred spam  pred ham
+  actual spam         13         6
+   actual ham          1        30
+Accuracy          : 0.8600   95% CI [0.738, 0.930]
+Precision         : 0.9286
+Recall            : 0.6842   95% CI [0.460, 0.846]
+Specificity       : 0.9677   95% CI [0.838, 0.994]
+F1 score          : 0.7879   95% CI [0.588, 0.923] (bootstrap)
+Balanced accuracy : 0.8260
+Invalid / blank   : 0   (counted as wrong)
+
+Mistakes:
+  id   2  true ham   human spam     How to Make a girl Happy? It's not at all difficult to make girls happy. U only need to be... 1. A friend 2. Companion 3. Lover 4. Chef . . . <#> . Go
+  id  11  true spam  human ham      Account holder, we detected a security alert on your account. To restore access, please confirm your information. Your account may be locked until you
+  id  12  true spam  human ham      Account holder, we detected a login attempt on your account. To restore access, please validate your information. Your account may be locked until you
+  id  19  true spam  human ham      Attention, we detected a security alert on your account. To authenticate access, please confirm your information. Your account may be temporarily on h
+  id  20  true spam  human ham      Dear customer, we detected a login attempt on your account. To authenticate access, please validate your information. Your account may be locked until
+  id  32  true spam  human ham      Am new 2 club & dont fink we met yet Will B gr8 2 C U Please leave msg 2day wiv ur area 09099726553 reply promised CARLIE x Calls£1/minMobsmore LKPOBO
+  id  41  true spam  human ham      U were outbid by simonwatson5120 on the Shinco DVD Plyr. 2 bid again, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT
+

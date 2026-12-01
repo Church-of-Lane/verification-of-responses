@@ -1,0 +1,1907 @@
+
+######## 2026-12-01 14:05:44  python llm_harness.py  ########
+
+===== v0: exact prompt for train_4266 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    spam
+    ham
+    </labels>
+
+    <message>
+    'Wnevr i wana fal in luv vth my books, My bed fals in luv vth me..!'' . Yen madodu, nav pretsorginta, nammanna pretsovru important alwa....!!:) Gud eveB-).
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+train_4266: spam    true: ham   WRONG (84.5 s, 128 tokens)
+train_1337: ham     true: ham   ok    (0.2 s, 82 tokens)
+train_2159: spam    true: spam  ok    (0.2 s, 122 tokens)
+train_1029: spam    true: spam  ok    (0.2 s, 130 tokens)
+train_4338: spam    true: spam  ok    (0.2 s, 120 tokens)
+train_81: spam    true: spam  ok    (0.2 s, 122 tokens)
+train_39: ham     true: ham   ok    (0.2 s, 78 tokens)
+train_2141: spam    true: spam  ok    (0.2 s, 120 tokens)
+train_1150: spam    true: spam  ok    (0.2 s, 107 tokens)
+train_3163: spam    true: spam  ok    (0.2 s, 103 tokens)
+train_2563: spam    true: spam  ok    (0.2 s, 110 tokens)
+train_341: ham     true: ham   ok    (0.2 s, 99 tokens)
+train_2640: spam    true: spam  ok    (0.2 s, 119 tokens)
+train_759: ham     true: ham   ok    (0.2 s, 90 tokens)
+train_3123: ham     true: ham   ok    (0.2 s, 81 tokens)
+train_1233: spam    true: spam  ok    (0.2 s, 120 tokens)
+train_2030: spam    true: ham   WRONG (0.2 s, 106 tokens)
+train_3457: spam    true: spam  ok    (0.2 s, 109 tokens)
+train_3339: spam    true: spam  ok    (0.2 s, 121 tokens)
+train_3101: ham     true: ham   ok    (0.2 s, 92 tokens)
+train_1612: spam    true: spam  ok    (0.2 s, 121 tokens)
+train_857: ham     true: ham   ok    (0.2 s, 115 tokens)
+train_1081: ham     true: ham   ok    (0.2 s, 84 tokens)
+train_2776: ham     true: ham   ok    (0.2 s, 80 tokens)
+train_2363: spam    true: spam  ok    (0.2 s, 132 tokens)
+train_628: ham     true: ham   ok    (0.2 s, 86 tokens)
+train_194: ham     true: ham   ok    (0.2 s, 80 tokens)
+train_4454: spam    true: spam  ok    (0.2 s, 109 tokens)
+train_3627: spam    true: spam  ok    (0.2 s, 110 tokens)
+train_2868: ham     true: ham   ok    (0.2 s, 109 tokens)
+train_1760: ham     true: ham   ok    (0.3 s, 112 tokens)
+train_4035: spam    true: spam  ok    (0.2 s, 120 tokens)
+train_2781: ham     true: ham   ok    (0.2 s, 82 tokens)
+train_2304: ham     true: ham   ok    (0.2 s, 87 tokens)
+train_2264: ham     true: ham   ok    (0.2 s, 80 tokens)
+train_2932: spam    true: spam  ok    (0.2 s, 106 tokens)
+train_972: ham     true: ham   ok    (0.2 s, 116 tokens)
+train_1723: spam    true: spam  ok    (0.2 s, 110 tokens)
+train_770: ham     true: ham   ok    (0.2 s, 85 tokens)
+train_1629: spam    true: spam  ok    (0.2 s, 122 tokens)
+train_1905: spam    true: spam  ok    (0.2 s, 127 tokens)
+train_254: ham     true: ham   ok    (0.2 s, 85 tokens)
+train_2678: spam    true: spam  ok    (0.2 s, 110 tokens)
+train_2645: spam    true: spam  ok    (0.2 s, 118 tokens)
+train_3219: ham     true: ham   ok    (0.2 s, 79 tokens)
+train_1500: ham     true: ham   ok    (0.2 s, 104 tokens)
+train_2647: spam    true: spam  ok    (0.2 s, 137 tokens)
+train_304: spam    true: spam  ok    (0.2 s, 107 tokens)
+train_2961: ham     true: ham   ok    (0.2 s, 90 tokens)
+train_4082: ham     true: ham   ok    (0.2 s, 83 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v0_train.jsonl
+
+===== v0 results on 50 train messages =====
+               pred spam  pred ham
+  actual spam         25         0
+   actual ham          2        23
+Accuracy  : 0.960   (invalid answers count as wrong)
+Precision : 0.926
+Recall    : 1.000
+F1        : 0.962
+Invalid   : 0
+Time      : 1.90 s per message
+Prompt    : 105 tokens on average (num_ctx = 8192)
+
+===== v1: exact prompt for train_4266 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    ham
+    spam
+    </labels>
+
+    <message>
+    'Wnevr i wana fal in luv vth my books, My bed fals in luv vth me..!'' . Yen madodu, nav pretsorginta, nammanna pretsovru important alwa....!!:) Gud eveB-).
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+train_4266: ham     true: ham   ok    (0.2 s, 128 tokens)
+train_1337: ham     true: ham   ok    (0.2 s, 82 tokens)
+train_2159: spam    true: spam  ok    (0.2 s, 122 tokens)
+train_1029: spam    true: spam  ok    (0.2 s, 130 tokens)
+train_4338: spam    true: spam  ok    (0.2 s, 120 tokens)
+train_81: spam    true: spam  ok    (0.2 s, 122 tokens)
+train_39: ham     true: ham   ok    (0.2 s, 78 tokens)
+train_2141: spam    true: spam  ok    (0.2 s, 120 tokens)
+train_1150: spam    true: spam  ok    (0.2 s, 107 tokens)
+train_3163: spam    true: spam  ok    (0.2 s, 103 tokens)
+train_2563: spam    true: spam  ok    (0.2 s, 110 tokens)
+train_341: ham     true: ham   ok    (0.2 s, 99 tokens)
+train_2640: spam    true: spam  ok    (0.2 s, 119 tokens)
+train_759: ham     true: ham   ok    (0.2 s, 90 tokens)
+train_3123: ham     true: ham   ok    (0.2 s, 81 tokens)
+train_1233: spam    true: spam  ok    (0.2 s, 120 tokens)
+train_2030: spam    true: ham   WRONG (0.2 s, 106 tokens)
+train_3457: spam    true: spam  ok    (0.2 s, 109 tokens)
+train_3339: spam    true: spam  ok    (0.2 s, 121 tokens)
+train_3101: ham     true: ham   ok    (0.2 s, 92 tokens)
+train_1612: spam    true: spam  ok    (0.2 s, 121 tokens)
+train_857: ham     true: ham   ok    (0.2 s, 115 tokens)
+train_1081: ham     true: ham   ok    (0.2 s, 84 tokens)
+train_2776: ham     true: ham   ok    (0.2 s, 80 tokens)
+train_2363: spam    true: spam  ok    (0.2 s, 132 tokens)
+train_628: ham     true: ham   ok    (0.2 s, 86 tokens)
+train_194: ham     true: ham   ok    (0.2 s, 80 tokens)
+train_4454: spam    true: spam  ok    (0.2 s, 109 tokens)
+train_3627: spam    true: spam  ok    (0.2 s, 110 tokens)
+train_2868: ham     true: ham   ok    (0.2 s, 109 tokens)
+train_1760: ham     true: ham   ok    (0.2 s, 112 tokens)
+train_4035: spam    true: spam  ok    (0.2 s, 120 tokens)
+train_2781: ham     true: ham   ok    (0.2 s, 82 tokens)
+train_2304: ham     true: ham   ok    (0.2 s, 87 tokens)
+train_2264: ham     true: ham   ok    (0.2 s, 80 tokens)
+train_2932: spam    true: spam  ok    (0.2 s, 106 tokens)
+train_972: ham     true: ham   ok    (0.2 s, 116 tokens)
+train_1723: spam    true: spam  ok    (0.2 s, 110 tokens)
+train_770: ham     true: ham   ok    (0.2 s, 85 tokens)
+train_1629: spam    true: spam  ok    (0.2 s, 122 tokens)
+train_1905: spam    true: spam  ok    (0.2 s, 127 tokens)
+train_254: ham     true: ham   ok    (0.2 s, 85 tokens)
+train_2678: spam    true: spam  ok    (0.2 s, 110 tokens)
+train_2645: spam    true: spam  ok    (0.2 s, 118 tokens)
+train_3219: ham     true: ham   ok    (0.2 s, 79 tokens)
+train_1500: ham     true: ham   ok    (0.2 s, 104 tokens)
+train_2647: spam    true: spam  ok    (0.2 s, 137 tokens)
+train_304: spam    true: spam  ok    (0.3 s, 107 tokens)
+train_2961: ham     true: ham   ok    (0.2 s, 90 tokens)
+train_4082: ham     true: ham   ok    (0.2 s, 83 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v1_train.jsonl
+
+===== v1 results on 50 train messages =====
+               pred spam  pred ham
+  actual spam         25         0
+   actual ham          1        24
+Accuracy  : 0.980   (invalid answers count as wrong)
+Precision : 0.962
+Recall    : 1.000
+F1        : 0.980
+Invalid   : 0
+Time      : 0.21 s per message
+Prompt    : 105 tokens on average (num_ctx = 8192)
+
+===== v2: exact prompt for train_4266 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    spam: unsolicited messages trying to get money, personal details, clicks or replies,
+          such as prize or lottery claims, scams, phishing, fake account warnings and
+          promotional or premium-rate offers
+    ham: normal messages between people or from services the person actually uses,
+         including casual texts with slang or abbreviations
+    </labels>
+
+    <message>
+    'Wnevr i wana fal in luv vth my books, My bed fals in luv vth me..!'' . Yen madodu, nav pretsorginta, nammanna pretsovru important alwa....!!:) Gud eveB-).
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+train_4266: ham     true: ham   ok    (0.2 s, 191 tokens)
+train_1337: ham     true: ham   ok    (0.2 s, 145 tokens)
+train_2159: spam    true: spam  ok    (0.2 s, 185 tokens)
+train_1029: spam    true: spam  ok    (0.2 s, 193 tokens)
+train_4338: spam    true: spam  ok    (0.2 s, 183 tokens)
+train_81: spam    true: spam  ok    (0.2 s, 185 tokens)
+train_39: ham     true: ham   ok    (0.2 s, 141 tokens)
+train_2141: spam    true: spam  ok    (0.2 s, 183 tokens)
+train_1150: spam    true: spam  ok    (0.2 s, 170 tokens)
+train_3163: spam    true: spam  ok    (0.2 s, 166 tokens)
+train_2563: spam    true: spam  ok    (0.2 s, 173 tokens)
+train_341: ham     true: ham   ok    (0.2 s, 162 tokens)
+train_2640: spam    true: spam  ok    (0.2 s, 182 tokens)
+train_759: ham     true: ham   ok    (0.2 s, 153 tokens)
+train_3123: ham     true: ham   ok    (0.2 s, 144 tokens)
+train_1233: spam    true: spam  ok    (0.2 s, 183 tokens)
+train_2030: spam    true: ham   WRONG (0.2 s, 169 tokens)
+train_3457: spam    true: spam  ok    (0.2 s, 172 tokens)
+train_3339: spam    true: spam  ok    (0.2 s, 184 tokens)
+train_3101: ham     true: ham   ok    (0.2 s, 155 tokens)
+train_1612: spam    true: spam  ok    (0.2 s, 184 tokens)
+train_857: ham     true: ham   ok    (0.2 s, 178 tokens)
+train_1081: ham     true: ham   ok    (0.2 s, 147 tokens)
+train_2776: ham     true: ham   ok    (0.2 s, 143 tokens)
+train_2363: spam    true: spam  ok    (0.2 s, 195 tokens)
+train_628: ham     true: ham   ok    (0.2 s, 149 tokens)
+train_194: ham     true: ham   ok    (0.2 s, 143 tokens)
+train_4454: spam    true: spam  ok    (0.2 s, 172 tokens)
+train_3627: spam    true: spam  ok    (0.2 s, 173 tokens)
+train_2868: ham     true: ham   ok    (0.2 s, 172 tokens)
+train_1760: ham     true: ham   ok    (0.2 s, 175 tokens)
+train_4035: spam    true: spam  ok    (0.2 s, 183 tokens)
+train_2781: ham     true: ham   ok    (0.2 s, 145 tokens)
+train_2304: ham     true: ham   ok    (0.2 s, 150 tokens)
+train_2264: ham     true: ham   ok    (0.2 s, 143 tokens)
+train_2932: spam    true: spam  ok    (0.2 s, 169 tokens)
+train_972: ham     true: ham   ok    (0.2 s, 179 tokens)
+train_1723: spam    true: spam  ok    (0.2 s, 173 tokens)
+train_770: ham     true: ham   ok    (0.2 s, 148 tokens)
+train_1629: spam    true: spam  ok    (0.2 s, 185 tokens)
+train_1905: spam    true: spam  ok    (0.2 s, 190 tokens)
+train_254: ham     true: ham   ok    (0.2 s, 148 tokens)
+train_2678: spam    true: spam  ok    (0.2 s, 173 tokens)
+train_2645: spam    true: spam  ok    (0.2 s, 181 tokens)
+train_3219: ham     true: ham   ok    (0.2 s, 142 tokens)
+train_1500: ham     true: ham   ok    (0.2 s, 167 tokens)
+train_2647: spam    true: spam  ok    (0.2 s, 200 tokens)
+train_304: spam    true: spam  ok    (0.2 s, 170 tokens)
+train_2961: ham     true: ham   ok    (0.2 s, 153 tokens)
+train_4082: ham     true: ham   ok    (0.2 s, 146 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v2_train.jsonl
+
+===== v2 results on 50 train messages =====
+               pred spam  pred ham
+  actual spam         25         0
+   actual ham          1        24
+Accuracy  : 0.980   (invalid answers count as wrong)
+Precision : 0.962
+Recall    : 1.000
+F1        : 0.980
+Invalid   : 0
+Time      : 0.22 s per message
+Prompt    : 168 tokens on average (num_ctx = 8192)
+
+===== v3: exact prompt for train_4266 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    spam: unsolicited messages trying to get money, personal details, clicks or replies,
+          such as prize or lottery claims, scams, phishing, fake account warnings and
+          promotional or premium-rate offers
+    ham: normal messages between people or from services the person actually uses,
+         including casual texts with slang or abbreviations
+    </labels>
+
+    <examples>
+    <example_1>
+    Wow so healthy. Old airport rd lor. Cant thk of anything else. But i'll b bathing my dog later.
+    Answer: ham
+    </example_1>
+
+    <example_2>
+    you ingest succeed a guaranteed £1000 cash or a £2000 prize.to claim yr treasure call our customer service representative on 08714712413
+    Answer: spam
+    </example_2>
+
+    <example_3>
+    Hiya , have u been paying money into my account? If so, thanks. Got a pleasant surprise when i checked my balance -u c, i don't get statements 4 that acc
+    Answer: ham
+    </example_3>
+
+    <example_4>
+    Your iPhone ID is due to expire today, Please tap https://is.gd/AppVerify to update and prevent loss of services and Apps.
+    Answer: spam
+    </example_4>
+    </examples>
+
+    <message>
+    'Wnevr i wana fal in luv vth my books, My bed fals in luv vth me..!'' . Yen madodu, nav pretsorginta, nammanna pretsovru important alwa....!!:) Gud eveB-).
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+train_4266: ham     true: ham   ok    (0.3 s, 422 tokens)
+train_1337: ham     true: ham   ok    (0.3 s, 376 tokens)
+train_2159: spam    true: spam  ok    (0.3 s, 416 tokens)
+train_1029: spam    true: spam  ok    (0.3 s, 424 tokens)
+train_4338: spam    true: spam  ok    (0.3 s, 414 tokens)
+train_81: spam    true: spam  ok    (0.3 s, 416 tokens)
+train_39: ham     true: ham   ok    (0.2 s, 372 tokens)
+train_2141: spam    true: spam  ok    (0.3 s, 414 tokens)
+train_1150: spam    true: spam  ok    (0.3 s, 401 tokens)
+train_3163: ham     true: spam  WRONG (0.2 s, 397 tokens)
+train_2563: spam    true: spam  ok    (0.3 s, 404 tokens)
+train_341: ham     true: ham   ok    (0.2 s, 393 tokens)
+train_2640: spam    true: spam  ok    (0.3 s, 413 tokens)
+train_759: ham     true: ham   ok    (0.2 s, 384 tokens)
+train_3123: ham     true: ham   ok    (0.3 s, 375 tokens)
+train_1233: spam    true: spam  ok    (0.3 s, 414 tokens)
+train_2030: spam    true: ham   WRONG (0.3 s, 400 tokens)
+train_3457: spam    true: spam  ok    (0.3 s, 403 tokens)
+train_3339: spam    true: spam  ok    (0.2 s, 415 tokens)
+train_3101: ham     true: ham   ok    (0.3 s, 386 tokens)
+train_1612: spam    true: spam  ok    (0.2 s, 415 tokens)
+train_857: ham     true: ham   ok    (0.2 s, 409 tokens)
+train_1081: ham     true: ham   ok    (0.2 s, 378 tokens)
+train_2776: ham     true: ham   ok    (0.3 s, 374 tokens)
+train_2363: spam    true: spam  ok    (0.3 s, 426 tokens)
+train_628: ham     true: ham   ok    (0.3 s, 380 tokens)
+train_194: ham     true: ham   ok    (0.3 s, 374 tokens)
+train_4454: spam    true: spam  ok    (0.2 s, 403 tokens)
+train_3627: spam    true: spam  ok    (0.3 s, 404 tokens)
+train_2868: ham     true: ham   ok    (0.3 s, 403 tokens)
+train_1760: ham     true: ham   ok    (0.3 s, 406 tokens)
+train_4035: spam    true: spam  ok    (0.3 s, 414 tokens)
+train_2781: ham     true: ham   ok    (0.3 s, 376 tokens)
+train_2304: ham     true: ham   ok    (0.3 s, 381 tokens)
+train_2264: ham     true: ham   ok    (0.3 s, 374 tokens)
+train_2932: spam    true: spam  ok    (0.3 s, 400 tokens)
+train_972: ham     true: ham   ok    (0.3 s, 410 tokens)
+train_1723: spam    true: spam  ok    (0.2 s, 404 tokens)
+train_770: ham     true: ham   ok    (0.3 s, 379 tokens)
+train_1629: spam    true: spam  ok    (0.3 s, 416 tokens)
+train_1905: spam    true: spam  ok    (0.3 s, 421 tokens)
+train_254: ham     true: ham   ok    (0.3 s, 379 tokens)
+train_2678: spam    true: spam  ok    (0.3 s, 404 tokens)
+train_2645: spam    true: spam  ok    (0.3 s, 412 tokens)
+train_3219: ham     true: ham   ok    (0.3 s, 373 tokens)
+train_1500: ham     true: ham   ok    (0.3 s, 398 tokens)
+train_2647: spam    true: spam  ok    (0.3 s, 431 tokens)
+train_304: spam    true: spam  ok    (0.3 s, 401 tokens)
+train_2961: ham     true: ham   ok    (0.3 s, 384 tokens)
+train_4082: ham     true: ham   ok    (0.3 s, 377 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v3_train.jsonl
+
+===== v3 results on 50 train messages =====
+               pred spam  pred ham
+  actual spam         24         1
+   actual ham          1        24
+Accuracy  : 0.960   (invalid answers count as wrong)
+Precision : 0.960
+Recall    : 0.960
+F1        : 0.960
+Invalid   : 0
+Time      : 0.26 s per message
+Prompt    : 399 tokens on average (num_ctx = 8192)
+
+===== v4: exact prompt for train_4266 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    spam: unsolicited messages trying to get money, personal details, clicks or replies,
+          such as prize or lottery claims, scams, phishing, fake account warnings and
+          promotional or premium-rate offers
+    ham: normal messages between people or from services the person actually uses,
+         including casual texts with slang or abbreviations
+    </labels>
+
+    <examples>
+    <example_1>
+    Wow so healthy. Old airport rd lor. Cant thk of anything else. But i'll b bathing my dog later.
+    Answer: ham
+    </example_1>
+
+    <example_2>
+    you ingest succeed a guaranteed £1000 cash or a £2000 prize.to claim yr treasure call our customer service representative on 08714712413
+    Answer: spam
+    </example_2>
+
+    <example_3>
+    Hiya , have u been paying money into my account? If so, thanks. Got a pleasant surprise when i checked my balance -u c, i don't get statements 4 that acc
+    Answer: ham
+    </example_3>
+
+    <example_4>
+    Your iPhone ID is due to expire today, Please tap https://is.gd/AppVerify to update and prevent loss of services and Apps.
+    Answer: spam
+    </example_4>
+    </examples>
+
+    <note>
+    Spam is often disguised. Words may be swapped for odd synonyms or misspelled
+    ("you ingest succeed a prize"), and phishing is often written like an official security
+    or account notice that asks you to verify, confirm, log in or call a number.
+    Judge what the message wants from the reader, not how polite or official it sounds.
+    </note>
+
+    <message>
+    'Wnevr i wana fal in luv vth my books, My bed fals in luv vth me..!'' . Yen madodu, nav pretsorginta, nammanna pretsovru important alwa....!!:) Gud eveB-).
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+train_4266: ham     true: ham   ok    (0.3 s, 506 tokens)
+train_1337: ham     true: ham   ok    (0.3 s, 460 tokens)
+train_2159: spam    true: spam  ok    (0.3 s, 500 tokens)
+train_1029: spam    true: spam  ok    (0.3 s, 508 tokens)
+train_4338: spam    true: spam  ok    (0.3 s, 498 tokens)
+train_81: spam    true: spam  ok    (0.3 s, 500 tokens)
+train_39: ham     true: ham   ok    (0.3 s, 456 tokens)
+train_2141: spam    true: spam  ok    (0.3 s, 498 tokens)
+train_1150: spam    true: spam  ok    (0.3 s, 485 tokens)
+train_3163: spam    true: spam  ok    (0.3 s, 481 tokens)
+train_2563: spam    true: spam  ok    (0.3 s, 488 tokens)
+train_341: ham     true: ham   ok    (0.3 s, 477 tokens)
+train_2640: spam    true: spam  ok    (0.3 s, 497 tokens)
+train_759: ham     true: ham   ok    (0.3 s, 468 tokens)
+train_3123: ham     true: ham   ok    (0.3 s, 459 tokens)
+train_1233: spam    true: spam  ok    (0.3 s, 498 tokens)
+train_2030: spam    true: ham   WRONG (0.3 s, 484 tokens)
+train_3457: spam    true: spam  ok    (0.3 s, 487 tokens)
+train_3339: spam    true: spam  ok    (0.3 s, 499 tokens)
+train_3101: ham     true: ham   ok    (0.3 s, 470 tokens)
+train_1612: spam    true: spam  ok    (0.3 s, 499 tokens)
+train_857: ham     true: ham   ok    (0.3 s, 493 tokens)
+train_1081: ham     true: ham   ok    (0.3 s, 462 tokens)
+train_2776: ham     true: ham   ok    (0.3 s, 458 tokens)
+train_2363: spam    true: spam  ok    (0.3 s, 510 tokens)
+train_628: ham     true: ham   ok    (0.3 s, 464 tokens)
+train_194: ham     true: ham   ok    (0.3 s, 458 tokens)
+train_4454: spam    true: spam  ok    (0.3 s, 487 tokens)
+train_3627: spam    true: spam  ok    (0.3 s, 488 tokens)
+train_2868: ham     true: ham   ok    (0.3 s, 487 tokens)
+train_1760: ham     true: ham   ok    (0.3 s, 490 tokens)
+train_4035: spam    true: spam  ok    (0.3 s, 498 tokens)
+train_2781: ham     true: ham   ok    (0.3 s, 460 tokens)
+train_2304: ham     true: ham   ok    (0.3 s, 465 tokens)
+train_2264: ham     true: ham   ok    (0.3 s, 458 tokens)
+train_2932: spam    true: spam  ok    (0.3 s, 484 tokens)
+train_972: ham     true: ham   ok    (0.3 s, 494 tokens)
+train_1723: spam    true: spam  ok    (0.3 s, 488 tokens)
+train_770: ham     true: ham   ok    (0.4 s, 463 tokens)
+train_1629: spam    true: spam  ok    (0.4 s, 500 tokens)
+train_1905: spam    true: spam  ok    (0.3 s, 505 tokens)
+train_254: ham     true: ham   ok    (0.3 s, 463 tokens)
+train_2678: spam    true: spam  ok    (0.3 s, 488 tokens)
+train_2645: spam    true: spam  ok    (0.3 s, 496 tokens)
+train_3219: ham     true: ham   ok    (0.3 s, 457 tokens)
+train_1500: ham     true: ham   ok    (0.3 s, 482 tokens)
+train_2647: spam    true: spam  ok    (0.3 s, 515 tokens)
+train_304: spam    true: spam  ok    (0.3 s, 485 tokens)
+train_2961: ham     true: ham   ok    (0.3 s, 468 tokens)
+train_4082: ham     true: ham   ok    (0.3 s, 461 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v4_train.jsonl
+
+===== v4 results on 50 train messages =====
+               pred spam  pred ham
+  actual spam         25         0
+   actual ham          1        24
+Accuracy  : 0.980   (invalid answers count as wrong)
+Precision : 0.962
+Recall    : 1.000
+F1        : 0.980
+Invalid   : 0
+Time      : 0.30 s per message
+Prompt    : 483 tokens on average (num_ctx = 8192)
+
+Prompt log on 50 train messages (25 spam, 25 ham). Model gemma4:e4b, temperature 0. Invalid answers count as wrong. Positive class = spam.
+Run: 2026-12-01 14:08
+
+version  change                                  acc   prec  recall     F1  invalid  s/msg  tokens  fixes  breaks
+v0       baseline (label names only)           0.960  0.926   1.000  0.962        0   1.90     105      0       0
+v1       CONTROL: v0, label order swapped      0.980  0.962   1.000  0.980        0   0.21     105      1       0
+v2       v0 + label definitions                0.980  0.962   1.000  0.980        0   0.22     168      1       0
+v3       v2 + 4 few-shot examples              0.960  0.960   0.960  0.960        0   0.26     399      1       1
+v4       v3 + disguised-spam warning           0.980  0.962   1.000  0.980        0   0.30     483      1       0
+
+fixes / breaks = messages this version gets right / wrong that v0 got wrong / right.
+v1 vs. v0: fixes ['train_4266']; breaks -
+v2 vs. v0: fixes ['train_4266']; breaks -
+v3 vs. v0: fixes ['train_4266']; breaks ['train_3163']
+v4 vs. v0: fixes ['train_4266']; breaks -
+
+Wrote C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\prompt_log_train.txt
+
+######## 2026-12-01 14:08:22  python llm_harness.py val ########
+
+===== v0: exact prompt for val_834 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    spam
+    ham
+    </labels>
+
+    <message>
+    You do your studies alone without anyones help. If you cant no need to study.
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+val_834: ham     true: ham   ok    (0.5 s, 92 tokens)
+val_730: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_723: ham     true: ham   ok    (0.3 s, 100 tokens)
+val_1080: spam    true: spam  ok    (0.2 s, 117 tokens)
+val_1340: spam    true: spam  ok    (0.3 s, 124 tokens)
+val_1169: ham     true: ham   ok    (0.2 s, 96 tokens)
+val_1081: ham     true: ham   ok    (0.2 s, 97 tokens)
+val_181: spam    true: spam  ok    (0.2 s, 113 tokens)
+val_1000: spam    true: spam  ok    (0.2 s, 122 tokens)
+val_1287: ham     true: ham   ok    (0.2 s, 87 tokens)
+val_303: spam    true: spam  ok    (0.3 s, 129 tokens)
+val_63: ham     true: ham   ok    (0.2 s, 91 tokens)
+val_905: ham     true: ham   ok    (0.2 s, 102 tokens)
+val_1085: ham     true: ham   ok    (0.2 s, 86 tokens)
+val_1378: spam    true: spam  ok    (0.2 s, 117 tokens)
+val_732: spam    true: ham   WRONG (0.3 s, 94 tokens)
+val_1163: ham     true: ham   ok    (0.2 s, 86 tokens)
+val_333: spam    true: spam  ok    (0.3 s, 119 tokens)
+val_776: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_1311: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_1450: ham     true: ham   ok    (0.3 s, 87 tokens)
+val_1064: spam    true: ham   WRONG (0.3 s, 88 tokens)
+val_1336: ham     true: ham   ok    (0.2 s, 104 tokens)
+val_569: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_322: ham     true: ham   ok    (0.3 s, 91 tokens)
+val_482: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_392: spam    true: spam  ok    (0.3 s, 95 tokens)
+val_1067: spam    true: spam  ok    (0.3 s, 146 tokens)
+val_507: spam    true: spam  ok    (0.3 s, 112 tokens)
+val_1440: ham     true: ham   ok    (0.2 s, 102 tokens)
+val_1209: spam    true: spam  ok    (0.3 s, 112 tokens)
+val_877: spam    true: spam  ok    (0.3 s, 142 tokens)
+val_375: ham     true: ham   ok    (0.3 s, 94 tokens)
+val_1499: ham     true: ham   ok    (0.2 s, 82 tokens)
+val_416: spam    true: spam  ok    (0.3 s, 102 tokens)
+val_724: spam    true: ham   WRONG (0.3 s, 92 tokens)
+val_688: ham     true: ham   ok    (0.3 s, 96 tokens)
+val_1199: spam    true: spam  ok    (0.3 s, 91 tokens)
+val_97: ham     true: ham   ok    (0.3 s, 83 tokens)
+val_984: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_751: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1441: ham     true: ham   ok    (0.2 s, 99 tokens)
+val_1474: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_138: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_890: spam    true: spam  ok    (0.3 s, 133 tokens)
+val_598: ham     true: ham   ok    (0.3 s, 106 tokens)
+val_827: spam    true: spam  ok    (0.3 s, 103 tokens)
+val_759: ham     true: ham   ok    (0.3 s, 103 tokens)
+val_66: ham     true: ham   ok    (0.3 s, 102 tokens)
+val_1368: ham     true: ham   ok    (0.3 s, 91 tokens)
+val_714: ham     true: ham   ok    (0.3 s, 88 tokens)
+val_406: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_1253: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1239: ham     true: ham   ok    (0.3 s, 76 tokens)
+val_67: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_913: spam    true: ham   WRONG (0.3 s, 98 tokens)
+val_247: ham     true: ham   ok    (0.2 s, 84 tokens)
+val_600: ham     true: ham   ok    (0.3 s, 122 tokens)
+val_91: spam    true: spam  ok    (0.3 s, 112 tokens)
+val_1106: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_1299: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_607: ham     true: ham   ok    (0.2 s, 96 tokens)
+val_176: spam    true: spam  ok    (0.3 s, 142 tokens)
+val_338: ham     true: ham   ok    (0.3 s, 85 tokens)
+val_232: ham     true: ham   ok    (0.3 s, 94 tokens)
+val_1198: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_1246: spam    true: ham   WRONG (0.3 s, 82 tokens)
+val_622: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_755: ham     true: ham   ok    (0.3 s, 114 tokens)
+val_803: spam    true: spam  ok    (0.3 s, 115 tokens)
+val_1095: spam    true: spam  ok    (0.3 s, 119 tokens)
+val_378: spam    true: spam  ok    (0.3 s, 123 tokens)
+val_1041: ham     true: ham   ok    (0.3 s, 85 tokens)
+val_1300: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_404: spam    true: spam  ok    (0.3 s, 144 tokens)
+val_425: ham     true: ham   ok    (0.3 s, 84 tokens)
+val_919: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_360: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1438: ham     true: ham   ok    (0.3 s, 114 tokens)
+val_1305: spam    true: spam  ok    (0.3 s, 118 tokens)
+val_1266: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_103: spam    true: spam  ok    (0.2 s, 90 tokens)
+val_217: ham     true: ham   ok    (0.3 s, 105 tokens)
+val_498: ham     true: ham   ok    (0.3 s, 87 tokens)
+val_1053: spam    true: spam  ok    (0.3 s, 123 tokens)
+val_928: spam    true: spam  ok    (0.3 s, 107 tokens)
+val_954: spam    true: spam  ok    (0.3 s, 107 tokens)
+val_146: ham     true: ham   ok    (0.3 s, 81 tokens)
+val_945: spam    true: spam  ok    (0.3 s, 96 tokens)
+val_676: ham     true: ham   ok    (0.3 s, 83 tokens)
+val_307: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_779: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1397: spam    true: ham   WRONG (0.3 s, 80 tokens)
+val_1165: spam    true: spam  ok    (0.3 s, 130 tokens)
+val_156: ham     true: ham   ok    (0.3 s, 113 tokens)
+val_794: ham     true: ham   ok    (0.3 s, 88 tokens)
+val_1481: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_641: ham     true: ham   ok    (0.3 s, 124 tokens)
+val_646: spam    true: ham   WRONG (0.3 s, 97 tokens)
+val_1328: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_1273: ham     true: ham   ok    (0.3 s, 85 tokens)
+val_1494: ham     true: ham   ok    (0.3 s, 104 tokens)
+val_411: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_1306: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_172: ham     true: ham   ok    (0.3 s, 89 tokens)
+val_754: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_471: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_1323: spam    true: spam  ok    (0.3 s, 105 tokens)
+val_963: spam    true: ham   WRONG (0.3 s, 80 tokens)
+val_309: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_640: spam    true: spam  ok    (0.3 s, 116 tokens)
+val_168: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_1155: spam    true: spam  ok    (0.3 s, 96 tokens)
+val_129: spam    true: spam  ok    (0.3 s, 123 tokens)
+val_562: spam    true: spam  ok    (0.3 s, 112 tokens)
+val_396: spam    true: spam  ok    (0.2 s, 118 tokens)
+val_615: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_1079: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_4: spam    true: ham   WRONG (0.3 s, 132 tokens)
+val_772: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_571: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_464: ham     true: ham   ok    (0.3 s, 83 tokens)
+val_801: spam    true: spam  ok    (0.3 s, 103 tokens)
+val_1241: ham     true: ham   ok    (0.3 s, 83 tokens)
+val_16: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_1193: ham     true: ham   ok    (0.3 s, 85 tokens)
+val_258: ham     true: ham   ok    (0.3 s, 81 tokens)
+val_979: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_1389: ham     true: ham   ok    (0.3 s, 100 tokens)
+val_1490: spam    true: spam  ok    (0.3 s, 100 tokens)
+val_133: spam    true: ham   WRONG (0.3 s, 84 tokens)
+val_566: spam    true: spam  ok    (0.3 s, 124 tokens)
+val_88: spam    true: ham   WRONG (0.3 s, 93 tokens)
+val_914: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_599: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_549: ham     true: ham   ok    (0.3 s, 97 tokens)
+val_1195: spam    true: spam  ok    (0.3 s, 98 tokens)
+val_880: ham     true: ham   ok    (0.3 s, 89 tokens)
+val_1069: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1257: spam    true: spam  ok    (0.3 s, 109 tokens)
+val_547: ham     true: ham   ok    (0.3 s, 145 tokens)
+val_190: spam    true: spam  ok    (0.3 s, 90 tokens)
+val_1122: ham     true: ham   ok    (0.3 s, 88 tokens)
+val_421: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_887: spam    true: spam  ok    (0.3 s, 119 tokens)
+val_1211: ham     true: ham   ok    (0.3 s, 84 tokens)
+val_1177: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_1270: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_601: spam    true: spam  ok    (0.3 s, 119 tokens)
+val_648: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_588: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_1492: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_590: ham     true: ham   ok    (0.3 s, 93 tokens)
+val_1371: ham     true: ham   ok    (0.3 s, 93 tokens)
+val_933: ham     true: ham   ok    (0.3 s, 125 tokens)
+val_126: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_99: spam    true: spam  ok    (0.3 s, 109 tokens)
+val_459: spam    true: spam  ok    (0.3 s, 137 tokens)
+val_1194: ham     true: ham   ok    (0.3 s, 102 tokens)
+val_1392: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_1003: spam    true: ham   WRONG (0.3 s, 82 tokens)
+val_395: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_977: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_1405: spam    true: spam  ok    (0.3 s, 116 tokens)
+val_1485: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_81: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_628: ham     true: ham   ok    (0.3 s, 86 tokens)
+val_847: spam    true: spam  ok    (0.3 s, 131 tokens)
+val_1188: ham     true: ham   ok    (0.3 s, 81 tokens)
+val_238: spam    true: spam  ok    (0.3 s, 131 tokens)
+val_1111: ham     true: ham   ok    (0.3 s, 89 tokens)
+val_295: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_131: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_753: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_773: ham     true: ham   ok    (0.3 s, 91 tokens)
+val_1491: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_989: ham     true: ham   ok    (0.3 s, 97 tokens)
+val_871: spam    true: ham   WRONG (0.3 s, 95 tokens)
+val_1242: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_1310: spam    true: spam  ok    (0.3 s, 132 tokens)
+val_839: spam    true: spam  ok    (0.3 s, 107 tokens)
+val_654: ham     true: ham   ok    (0.3 s, 95 tokens)
+val_1398: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_1162: spam    true: spam  ok    (0.3 s, 117 tokens)
+val_205: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_739: ham     true: ham   ok    (0.3 s, 92 tokens)
+val_430: spam    true: spam  ok    (0.3 s, 123 tokens)
+val_52: spam    true: spam  ok    (0.3 s, 113 tokens)
+val_837: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_357: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_1414: ham     true: ham   ok    (0.3 s, 95 tokens)
+val_1269: ham     true: ham   ok    (0.3 s, 105 tokens)
+val_869: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_1181: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_449: spam    true: ham   WRONG (0.3 s, 104 tokens)
+val_1399: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_361: ham     true: ham   ok    (0.3 s, 115 tokens)
+val_510: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_155: ham     true: ham   ok    (0.3 s, 81 tokens)
+val_1467: spam    true: ham   WRONG (0.3 s, 99 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v0_val.jsonl
+
+===== v0 results on 200 val messages =====
+               pred spam  pred ham
+  actual spam        100         0
+   actual ham         15        85
+Accuracy  : 0.925   (invalid answers count as wrong)
+Precision : 0.870
+Recall    : 1.000
+F1        : 0.930
+Invalid   : 0
+Time      : 0.28 s per message
+Prompt    : 104 tokens on average (num_ctx = 8192)
+
+===== v1: exact prompt for val_834 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    ham
+    spam
+    </labels>
+
+    <message>
+    You do your studies alone without anyones help. If you cant no need to study.
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+val_834: ham     true: ham   ok    (0.3 s, 92 tokens)
+val_730: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_723: ham     true: ham   ok    (0.3 s, 100 tokens)
+val_1080: spam    true: spam  ok    (0.3 s, 117 tokens)
+val_1340: spam    true: spam  ok    (0.3 s, 124 tokens)
+val_1169: ham     true: ham   ok    (0.3 s, 96 tokens)
+val_1081: ham     true: ham   ok    (0.3 s, 97 tokens)
+val_181: spam    true: spam  ok    (0.3 s, 113 tokens)
+val_1000: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_1287: ham     true: ham   ok    (0.3 s, 87 tokens)
+val_303: spam    true: spam  ok    (0.3 s, 129 tokens)
+val_63: ham     true: ham   ok    (0.3 s, 91 tokens)
+val_905: ham     true: ham   ok    (0.3 s, 102 tokens)
+val_1085: ham     true: ham   ok    (0.3 s, 86 tokens)
+val_1378: spam    true: spam  ok    (0.3 s, 117 tokens)
+val_732: spam    true: ham   WRONG (0.3 s, 94 tokens)
+val_1163: ham     true: ham   ok    (0.3 s, 86 tokens)
+val_333: spam    true: spam  ok    (0.3 s, 119 tokens)
+val_776: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_1311: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_1450: ham     true: ham   ok    (0.3 s, 87 tokens)
+val_1064: spam    true: ham   WRONG (0.3 s, 88 tokens)
+val_1336: ham     true: ham   ok    (0.3 s, 104 tokens)
+val_569: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_322: ham     true: ham   ok    (0.3 s, 91 tokens)
+val_482: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_392: spam    true: spam  ok    (0.3 s, 95 tokens)
+val_1067: spam    true: spam  ok    (0.3 s, 146 tokens)
+val_507: spam    true: spam  ok    (0.3 s, 112 tokens)
+val_1440: ham     true: ham   ok    (0.3 s, 102 tokens)
+val_1209: spam    true: spam  ok    (0.3 s, 112 tokens)
+val_877: spam    true: spam  ok    (0.3 s, 142 tokens)
+val_375: ham     true: ham   ok    (0.3 s, 94 tokens)
+val_1499: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_416: spam    true: spam  ok    (0.3 s, 102 tokens)
+val_724: spam    true: ham   WRONG (0.3 s, 92 tokens)
+val_688: ham     true: ham   ok    (0.3 s, 96 tokens)
+val_1199: spam    true: spam  ok    (0.3 s, 91 tokens)
+val_97: ham     true: ham   ok    (0.3 s, 83 tokens)
+val_984: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_751: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1441: ham     true: ham   ok    (0.3 s, 99 tokens)
+val_1474: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_138: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_890: spam    true: spam  ok    (0.3 s, 133 tokens)
+val_598: ham     true: ham   ok    (0.3 s, 106 tokens)
+val_827: spam    true: spam  ok    (0.3 s, 103 tokens)
+val_759: ham     true: ham   ok    (0.3 s, 103 tokens)
+val_66: ham     true: ham   ok    (0.3 s, 102 tokens)
+val_1368: ham     true: ham   ok    (0.3 s, 91 tokens)
+val_714: ham     true: ham   ok    (0.3 s, 88 tokens)
+val_406: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_1253: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1239: ham     true: ham   ok    (0.3 s, 76 tokens)
+val_67: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_913: spam    true: ham   WRONG (0.3 s, 98 tokens)
+val_247: ham     true: ham   ok    (0.3 s, 84 tokens)
+val_600: ham     true: ham   ok    (0.3 s, 122 tokens)
+val_91: spam    true: spam  ok    (0.3 s, 112 tokens)
+val_1106: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_1299: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_607: ham     true: ham   ok    (0.3 s, 96 tokens)
+val_176: spam    true: spam  ok    (0.3 s, 142 tokens)
+val_338: ham     true: ham   ok    (0.3 s, 85 tokens)
+val_232: ham     true: ham   ok    (0.3 s, 94 tokens)
+val_1198: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_1246: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_622: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_755: ham     true: ham   ok    (0.3 s, 114 tokens)
+val_803: spam    true: spam  ok    (0.3 s, 115 tokens)
+val_1095: spam    true: spam  ok    (0.3 s, 119 tokens)
+val_378: spam    true: spam  ok    (0.3 s, 123 tokens)
+val_1041: ham     true: ham   ok    (0.3 s, 85 tokens)
+val_1300: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_404: spam    true: spam  ok    (0.3 s, 144 tokens)
+val_425: ham     true: ham   ok    (0.3 s, 84 tokens)
+val_919: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_360: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1438: ham     true: ham   ok    (0.3 s, 114 tokens)
+val_1305: spam    true: spam  ok    (0.3 s, 118 tokens)
+val_1266: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_103: spam    true: spam  ok    (0.3 s, 90 tokens)
+val_217: ham     true: ham   ok    (0.3 s, 105 tokens)
+val_498: ham     true: ham   ok    (0.3 s, 87 tokens)
+val_1053: spam    true: spam  ok    (0.3 s, 123 tokens)
+val_928: spam    true: spam  ok    (0.3 s, 107 tokens)
+val_954: spam    true: spam  ok    (0.3 s, 107 tokens)
+val_146: ham     true: ham   ok    (0.3 s, 81 tokens)
+val_945: spam    true: spam  ok    (0.3 s, 96 tokens)
+val_676: ham     true: ham   ok    (0.3 s, 83 tokens)
+val_307: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_779: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1397: spam    true: ham   WRONG (0.3 s, 80 tokens)
+val_1165: spam    true: spam  ok    (0.3 s, 130 tokens)
+val_156: ham     true: ham   ok    (0.3 s, 113 tokens)
+val_794: ham     true: ham   ok    (0.3 s, 88 tokens)
+val_1481: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_641: ham     true: ham   ok    (0.3 s, 124 tokens)
+val_646: spam    true: ham   WRONG (0.3 s, 97 tokens)
+val_1328: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_1273: ham     true: ham   ok    (0.3 s, 85 tokens)
+val_1494: ham     true: ham   ok    (0.3 s, 104 tokens)
+val_411: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_1306: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_172: ham     true: ham   ok    (0.3 s, 89 tokens)
+val_754: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_471: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_1323: spam    true: spam  ok    (0.3 s, 105 tokens)
+val_963: spam    true: ham   WRONG (0.3 s, 80 tokens)
+val_309: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_640: spam    true: spam  ok    (0.3 s, 116 tokens)
+val_168: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_1155: spam    true: spam  ok    (0.3 s, 96 tokens)
+val_129: spam    true: spam  ok    (0.3 s, 123 tokens)
+val_562: spam    true: spam  ok    (0.3 s, 112 tokens)
+val_396: spam    true: spam  ok    (0.2 s, 118 tokens)
+val_615: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_1079: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_4: spam    true: ham   WRONG (0.3 s, 132 tokens)
+val_772: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_571: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_464: ham     true: ham   ok    (0.3 s, 83 tokens)
+val_801: spam    true: spam  ok    (0.3 s, 103 tokens)
+val_1241: ham     true: ham   ok    (0.3 s, 83 tokens)
+val_16: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_1193: ham     true: ham   ok    (0.3 s, 85 tokens)
+val_258: ham     true: ham   ok    (0.3 s, 81 tokens)
+val_979: spam    true: spam  ok    (0.3 s, 108 tokens)
+val_1389: ham     true: ham   ok    (0.3 s, 100 tokens)
+val_1490: spam    true: spam  ok    (0.3 s, 100 tokens)
+val_133: spam    true: ham   WRONG (0.3 s, 84 tokens)
+val_566: spam    true: spam  ok    (0.3 s, 124 tokens)
+val_88: spam    true: ham   WRONG (0.3 s, 93 tokens)
+val_914: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_599: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_549: ham     true: ham   ok    (0.3 s, 97 tokens)
+val_1195: spam    true: spam  ok    (0.3 s, 98 tokens)
+val_880: ham     true: ham   ok    (0.3 s, 89 tokens)
+val_1069: spam    true: spam  ok    (0.3 s, 110 tokens)
+val_1257: spam    true: spam  ok    (0.3 s, 109 tokens)
+val_547: ham     true: ham   ok    (0.3 s, 145 tokens)
+val_190: spam    true: spam  ok    (0.3 s, 90 tokens)
+val_1122: ham     true: ham   ok    (0.3 s, 88 tokens)
+val_421: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_887: spam    true: spam  ok    (0.3 s, 119 tokens)
+val_1211: ham     true: ham   ok    (0.3 s, 84 tokens)
+val_1177: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_1270: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_601: spam    true: spam  ok    (0.3 s, 119 tokens)
+val_648: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_588: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_1492: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_590: ham     true: ham   ok    (0.3 s, 93 tokens)
+val_1371: ham     true: ham   ok    (0.3 s, 93 tokens)
+val_933: ham     true: ham   ok    (0.3 s, 125 tokens)
+val_126: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_99: spam    true: spam  ok    (0.3 s, 109 tokens)
+val_459: spam    true: spam  ok    (0.3 s, 137 tokens)
+val_1194: ham     true: ham   ok    (0.3 s, 102 tokens)
+val_1392: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_1003: spam    true: ham   WRONG (0.3 s, 82 tokens)
+val_395: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_977: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_1405: spam    true: spam  ok    (0.3 s, 116 tokens)
+val_1485: ham     true: ham   ok    (0.3 s, 90 tokens)
+val_81: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_628: ham     true: ham   ok    (0.3 s, 86 tokens)
+val_847: spam    true: spam  ok    (0.3 s, 131 tokens)
+val_1188: ham     true: ham   ok    (0.3 s, 81 tokens)
+val_238: spam    true: spam  ok    (0.3 s, 131 tokens)
+val_1111: ham     true: ham   ok    (0.3 s, 89 tokens)
+val_295: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_131: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_753: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_773: ham     true: ham   ok    (0.3 s, 91 tokens)
+val_1491: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_989: ham     true: ham   ok    (0.3 s, 97 tokens)
+val_871: spam    true: ham   WRONG (0.3 s, 95 tokens)
+val_1242: spam    true: spam  ok    (0.3 s, 111 tokens)
+val_1310: spam    true: spam  ok    (0.3 s, 132 tokens)
+val_839: spam    true: spam  ok    (0.3 s, 107 tokens)
+val_654: ham     true: ham   ok    (0.3 s, 95 tokens)
+val_1398: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_1162: spam    true: spam  ok    (0.3 s, 117 tokens)
+val_205: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_739: ham     true: ham   ok    (0.3 s, 92 tokens)
+val_430: spam    true: spam  ok    (0.3 s, 123 tokens)
+val_52: spam    true: spam  ok    (0.3 s, 113 tokens)
+val_837: spam    true: spam  ok    (0.3 s, 106 tokens)
+val_357: spam    true: spam  ok    (0.3 s, 122 tokens)
+val_1414: ham     true: ham   ok    (0.3 s, 95 tokens)
+val_1269: ham     true: ham   ok    (0.3 s, 105 tokens)
+val_869: ham     true: ham   ok    (0.3 s, 80 tokens)
+val_1181: spam    true: spam  ok    (0.3 s, 120 tokens)
+val_449: ham     true: ham   ok    (0.3 s, 104 tokens)
+val_1399: ham     true: ham   ok    (0.3 s, 82 tokens)
+val_361: ham     true: ham   ok    (0.3 s, 115 tokens)
+val_510: spam    true: spam  ok    (0.3 s, 121 tokens)
+val_155: ham     true: ham   ok    (0.3 s, 81 tokens)
+val_1467: spam    true: ham   WRONG (0.3 s, 99 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v1_val.jsonl
+
+===== v1 results on 200 val messages =====
+               pred spam  pred ham
+  actual spam        100         0
+   actual ham         13        87
+Accuracy  : 0.935   (invalid answers count as wrong)
+Precision : 0.885
+Recall    : 1.000
+F1        : 0.939
+Invalid   : 0
+Time      : 0.29 s per message
+Prompt    : 104 tokens on average (num_ctx = 8192)
+
+===== v2: exact prompt for val_834 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    spam: unsolicited messages trying to get money, personal details, clicks or replies,
+          such as prize or lottery claims, scams, phishing, fake account warnings and
+          promotional or premium-rate offers
+    ham: normal messages between people or from services the person actually uses,
+         including casual texts with slang or abbreviations
+    </labels>
+
+    <message>
+    You do your studies alone without anyones help. If you cant no need to study.
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+val_834: ham     true: ham   ok    (0.3 s, 155 tokens)
+val_730: spam    true: spam  ok    (0.3 s, 185 tokens)
+val_723: ham     true: ham   ok    (0.3 s, 163 tokens)
+val_1080: spam    true: spam  ok    (0.3 s, 180 tokens)
+val_1340: spam    true: spam  ok    (0.3 s, 187 tokens)
+val_1169: ham     true: ham   ok    (0.3 s, 159 tokens)
+val_1081: ham     true: ham   ok    (0.3 s, 160 tokens)
+val_181: spam    true: spam  ok    (0.3 s, 176 tokens)
+val_1000: spam    true: spam  ok    (0.3 s, 185 tokens)
+val_1287: ham     true: ham   ok    (0.3 s, 150 tokens)
+val_303: spam    true: spam  ok    (0.3 s, 192 tokens)
+val_63: ham     true: ham   ok    (0.3 s, 154 tokens)
+val_905: ham     true: ham   ok    (0.3 s, 165 tokens)
+val_1085: ham     true: ham   ok    (0.3 s, 149 tokens)
+val_1378: spam    true: spam  ok    (0.3 s, 180 tokens)
+val_732: spam    true: ham   WRONG (0.3 s, 157 tokens)
+val_1163: ham     true: ham   ok    (0.3 s, 149 tokens)
+val_333: spam    true: spam  ok    (0.3 s, 182 tokens)
+val_776: spam    true: spam  ok    (0.3 s, 171 tokens)
+val_1311: spam    true: spam  ok    (0.3 s, 171 tokens)
+val_1450: ham     true: ham   ok    (0.3 s, 150 tokens)
+val_1064: spam    true: ham   WRONG (0.3 s, 151 tokens)
+val_1336: ham     true: ham   ok    (0.3 s, 167 tokens)
+val_569: spam    true: spam  ok    (0.3 s, 169 tokens)
+val_322: ham     true: ham   ok    (0.3 s, 154 tokens)
+val_482: spam    true: spam  ok    (0.3 s, 169 tokens)
+val_392: spam    true: spam  ok    (0.3 s, 158 tokens)
+val_1067: spam    true: spam  ok    (0.3 s, 209 tokens)
+val_507: spam    true: spam  ok    (0.3 s, 175 tokens)
+val_1440: ham     true: ham   ok    (0.3 s, 165 tokens)
+val_1209: spam    true: spam  ok    (0.3 s, 175 tokens)
+val_877: spam    true: spam  ok    (0.4 s, 205 tokens)
+val_375: ham     true: ham   ok    (0.3 s, 157 tokens)
+val_1499: ham     true: ham   ok    (0.3 s, 145 tokens)
+val_416: spam    true: spam  ok    (0.3 s, 165 tokens)
+val_724: spam    true: ham   WRONG (0.3 s, 155 tokens)
+val_688: ham     true: ham   ok    (0.3 s, 159 tokens)
+val_1199: spam    true: spam  ok    (0.3 s, 154 tokens)
+val_97: ham     true: ham   ok    (0.3 s, 146 tokens)
+val_984: ham     true: ham   ok    (0.3 s, 153 tokens)
+val_751: spam    true: spam  ok    (0.3 s, 173 tokens)
+val_1441: ham     true: ham   ok    (0.3 s, 162 tokens)
+val_1474: spam    true: spam  ok    (0.3 s, 173 tokens)
+val_138: spam    true: spam  ok    (0.3 s, 184 tokens)
+val_890: spam    true: spam  ok    (0.4 s, 196 tokens)
+val_598: ham     true: ham   ok    (0.3 s, 169 tokens)
+val_827: spam    true: spam  ok    (0.3 s, 166 tokens)
+val_759: ham     true: ham   ok    (0.3 s, 166 tokens)
+val_66: ham     true: ham   ok    (0.4 s, 165 tokens)
+val_1368: ham     true: ham   ok    (0.3 s, 154 tokens)
+val_714: ham     true: ham   ok    (0.3 s, 151 tokens)
+val_406: spam    true: spam  ok    (0.3 s, 174 tokens)
+val_1253: spam    true: spam  ok    (0.3 s, 173 tokens)
+val_1239: ham     true: ham   ok    (0.3 s, 139 tokens)
+val_67: ham     true: ham   ok    (0.3 s, 153 tokens)
+val_913: ham     true: ham   ok    (0.3 s, 161 tokens)
+val_247: ham     true: ham   ok    (0.3 s, 147 tokens)
+val_600: ham     true: ham   ok    (0.3 s, 185 tokens)
+val_91: spam    true: spam  ok    (0.3 s, 175 tokens)
+val_1106: spam    true: spam  ok    (0.3 s, 169 tokens)
+val_1299: spam    true: spam  ok    (0.3 s, 174 tokens)
+val_607: ham     true: ham   ok    (0.3 s, 159 tokens)
+val_176: spam    true: spam  ok    (0.3 s, 205 tokens)
+val_338: ham     true: ham   ok    (0.3 s, 148 tokens)
+val_232: ham     true: ham   ok    (0.3 s, 157 tokens)
+val_1198: ham     true: ham   ok    (0.3 s, 153 tokens)
+val_1246: ham     true: ham   ok    (0.3 s, 145 tokens)
+val_622: spam    true: spam  ok    (0.4 s, 183 tokens)
+val_755: ham     true: ham   ok    (0.3 s, 177 tokens)
+val_803: spam    true: spam  ok    (0.3 s, 178 tokens)
+val_1095: spam    true: spam  ok    (0.3 s, 182 tokens)
+val_378: spam    true: spam  ok    (0.4 s, 186 tokens)
+val_1041: ham     true: ham   ok    (0.3 s, 148 tokens)
+val_1300: ham     true: ham   ok    (0.3 s, 143 tokens)
+val_404: spam    true: spam  ok    (0.4 s, 207 tokens)
+val_425: ham     true: ham   ok    (0.3 s, 147 tokens)
+val_919: spam    true: spam  ok    (0.4 s, 184 tokens)
+val_360: spam    true: spam  ok    (0.4 s, 173 tokens)
+val_1438: ham     true: ham   ok    (0.3 s, 177 tokens)
+val_1305: spam    true: spam  ok    (0.3 s, 181 tokens)
+val_1266: ham     true: ham   ok    (0.3 s, 153 tokens)
+val_103: spam    true: spam  ok    (0.3 s, 153 tokens)
+val_217: ham     true: ham   ok    (0.3 s, 168 tokens)
+val_498: ham     true: ham   ok    (0.3 s, 150 tokens)
+val_1053: spam    true: spam  ok    (0.3 s, 186 tokens)
+val_928: spam    true: spam  ok    (0.4 s, 170 tokens)
+val_954: spam    true: spam  ok    (0.3 s, 170 tokens)
+val_146: ham     true: ham   ok    (0.3 s, 144 tokens)
+val_945: spam    true: spam  ok    (0.3 s, 159 tokens)
+val_676: ham     true: ham   ok    (0.3 s, 146 tokens)
+val_307: spam    true: spam  ok    (0.4 s, 184 tokens)
+val_779: spam    true: spam  ok    (0.3 s, 173 tokens)
+val_1397: ham     true: ham   ok    (0.4 s, 143 tokens)
+val_1165: spam    true: spam  ok    (0.3 s, 193 tokens)
+val_156: ham     true: ham   ok    (0.3 s, 176 tokens)
+val_794: ham     true: ham   ok    (0.3 s, 151 tokens)
+val_1481: ham     true: ham   ok    (0.3 s, 145 tokens)
+val_641: ham     true: ham   ok    (0.4 s, 187 tokens)
+val_646: ham     true: ham   ok    (0.3 s, 160 tokens)
+val_1328: spam    true: spam  ok    (0.4 s, 171 tokens)
+val_1273: ham     true: ham   ok    (0.3 s, 148 tokens)
+val_1494: ham     true: ham   ok    (0.3 s, 167 tokens)
+val_411: spam    true: spam  ok    (0.3 s, 169 tokens)
+val_1306: spam    true: spam  ok    (0.3 s, 173 tokens)
+val_172: ham     true: ham   ok    (0.3 s, 152 tokens)
+val_754: spam    true: spam  ok    (0.3 s, 171 tokens)
+val_471: ham     true: ham   ok    (0.3 s, 145 tokens)
+val_1323: spam    true: spam  ok    (0.3 s, 168 tokens)
+val_963: spam    true: ham   WRONG (0.4 s, 143 tokens)
+val_309: spam    true: spam  ok    (0.4 s, 173 tokens)
+val_640: spam    true: spam  ok    (0.3 s, 179 tokens)
+val_168: ham     true: ham   ok    (0.3 s, 153 tokens)
+val_1155: spam    true: spam  ok    (0.3 s, 159 tokens)
+val_129: spam    true: spam  ok    (0.3 s, 186 tokens)
+val_562: spam    true: spam  ok    (0.3 s, 175 tokens)
+val_396: spam    true: spam  ok    (0.4 s, 181 tokens)
+val_615: ham     true: ham   ok    (0.3 s, 145 tokens)
+val_1079: spam    true: spam  ok    (0.3 s, 171 tokens)
+val_4: spam    true: ham   WRONG (0.4 s, 195 tokens)
+val_772: spam    true: spam  ok    (0.3 s, 183 tokens)
+val_571: spam    true: spam  ok    (0.3 s, 183 tokens)
+val_464: ham     true: ham   ok    (0.3 s, 146 tokens)
+val_801: spam    true: spam  ok    (0.4 s, 166 tokens)
+val_1241: ham     true: ham   ok    (0.3 s, 146 tokens)
+val_16: spam    true: spam  ok    (0.4 s, 185 tokens)
+val_1193: ham     true: ham   ok    (0.3 s, 148 tokens)
+val_258: ham     true: ham   ok    (0.3 s, 144 tokens)
+val_979: spam    true: spam  ok    (0.3 s, 171 tokens)
+val_1389: ham     true: ham   ok    (0.3 s, 163 tokens)
+val_1490: spam    true: spam  ok    (0.4 s, 163 tokens)
+val_133: ham     true: ham   ok    (0.3 s, 147 tokens)
+val_566: spam    true: spam  ok    (0.3 s, 187 tokens)
+val_88: ham     true: ham   ok    (0.3 s, 156 tokens)
+val_914: spam    true: spam  ok    (0.3 s, 174 tokens)
+val_599: spam    true: spam  ok    (0.3 s, 185 tokens)
+val_549: ham     true: ham   ok    (0.3 s, 160 tokens)
+val_1195: spam    true: spam  ok    (0.3 s, 161 tokens)
+val_880: ham     true: ham   ok    (0.3 s, 152 tokens)
+val_1069: spam    true: spam  ok    (0.4 s, 173 tokens)
+val_1257: spam    true: spam  ok    (0.3 s, 172 tokens)
+val_547: ham     true: ham   ok    (0.3 s, 208 tokens)
+val_190: spam    true: spam  ok    (0.4 s, 153 tokens)
+val_1122: ham     true: ham   ok    (0.3 s, 151 tokens)
+val_421: ham     true: ham   ok    (0.3 s, 153 tokens)
+val_887: spam    true: spam  ok    (0.3 s, 182 tokens)
+val_1211: ham     true: ham   ok    (0.3 s, 147 tokens)
+val_1177: spam    true: spam  ok    (0.4 s, 184 tokens)
+val_1270: spam    true: spam  ok    (0.3 s, 174 tokens)
+val_601: spam    true: spam  ok    (0.3 s, 182 tokens)
+val_648: spam    true: spam  ok    (0.3 s, 183 tokens)
+val_588: spam    true: spam  ok    (0.3 s, 169 tokens)
+val_1492: spam    true: spam  ok    (0.4 s, 185 tokens)
+val_590: ham     true: ham   ok    (0.3 s, 156 tokens)
+val_1371: ham     true: ham   ok    (0.3 s, 156 tokens)
+val_933: ham     true: ham   ok    (0.3 s, 188 tokens)
+val_126: spam    true: spam  ok    (0.3 s, 185 tokens)
+val_99: spam    true: spam  ok    (0.3 s, 172 tokens)
+val_459: spam    true: spam  ok    (0.4 s, 200 tokens)
+val_1194: ham     true: ham   ok    (0.3 s, 165 tokens)
+val_1392: ham     true: ham   ok    (0.3 s, 145 tokens)
+val_1003: spam    true: ham   WRONG (0.3 s, 145 tokens)
+val_395: spam    true: spam  ok    (0.4 s, 183 tokens)
+val_977: spam    true: spam  ok    (0.4 s, 174 tokens)
+val_1405: spam    true: spam  ok    (0.4 s, 179 tokens)
+val_1485: ham     true: ham   ok    (0.4 s, 153 tokens)
+val_81: spam    true: spam  ok    (0.4 s, 184 tokens)
+val_628: ham     true: ham   ok    (0.4 s, 149 tokens)
+val_847: spam    true: spam  ok    (0.4 s, 194 tokens)
+val_1188: ham     true: ham   ok    (0.3 s, 144 tokens)
+val_238: spam    true: spam  ok    (0.4 s, 194 tokens)
+val_1111: ham     true: ham   ok    (0.4 s, 152 tokens)
+val_295: ham     true: ham   ok    (0.3 s, 143 tokens)
+val_131: spam    true: spam  ok    (0.4 s, 183 tokens)
+val_753: spam    true: spam  ok    (0.4 s, 183 tokens)
+val_773: ham     true: ham   ok    (0.4 s, 154 tokens)
+val_1491: spam    true: spam  ok    (0.4 s, 185 tokens)
+val_989: ham     true: ham   ok    (0.4 s, 160 tokens)
+val_871: spam    true: ham   WRONG (0.4 s, 158 tokens)
+val_1242: spam    true: spam  ok    (0.4 s, 174 tokens)
+val_1310: spam    true: spam  ok    (0.4 s, 195 tokens)
+val_839: spam    true: spam  ok    (0.4 s, 170 tokens)
+val_654: ham     true: ham   ok    (0.4 s, 158 tokens)
+val_1398: ham     true: ham   ok    (0.3 s, 143 tokens)
+val_1162: spam    true: spam  ok    (0.4 s, 180 tokens)
+val_205: ham     true: ham   ok    (0.3 s, 143 tokens)
+val_739: ham     true: ham   ok    (0.4 s, 155 tokens)
+val_430: spam    true: spam  ok    (0.4 s, 186 tokens)
+val_52: spam    true: spam  ok    (0.4 s, 176 tokens)
+val_837: spam    true: spam  ok    (0.4 s, 169 tokens)
+val_357: spam    true: spam  ok    (0.4 s, 185 tokens)
+val_1414: ham     true: ham   ok    (0.4 s, 158 tokens)
+val_1269: ham     true: ham   ok    (0.4 s, 168 tokens)
+val_869: ham     true: ham   ok    (0.4 s, 143 tokens)
+val_1181: spam    true: spam  ok    (0.4 s, 183 tokens)
+val_449: ham     true: ham   ok    (0.4 s, 167 tokens)
+val_1399: ham     true: ham   ok    (0.4 s, 145 tokens)
+val_361: ham     true: ham   ok    (0.4 s, 178 tokens)
+val_510: spam    true: spam  ok    (0.4 s, 184 tokens)
+val_155: ham     true: ham   ok    (0.4 s, 144 tokens)
+val_1467: spam    true: ham   WRONG (0.4 s, 162 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v2_val.jsonl
+
+===== v2 results on 200 val messages =====
+               pred spam  pred ham
+  actual spam        100         0
+   actual ham          8        92
+Accuracy  : 0.960   (invalid answers count as wrong)
+Precision : 0.926
+Recall    : 1.000
+F1        : 0.962
+Invalid   : 0
+Time      : 0.34 s per message
+Prompt    : 167 tokens on average (num_ctx = 8192)
+
+===== v3: exact prompt for val_834 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    spam: unsolicited messages trying to get money, personal details, clicks or replies,
+          such as prize or lottery claims, scams, phishing, fake account warnings and
+          promotional or premium-rate offers
+    ham: normal messages between people or from services the person actually uses,
+         including casual texts with slang or abbreviations
+    </labels>
+
+    <examples>
+    <example_1>
+    Wow so healthy. Old airport rd lor. Cant thk of anything else. But i'll b bathing my dog later.
+    Answer: ham
+    </example_1>
+
+    <example_2>
+    you ingest succeed a guaranteed £1000 cash or a £2000 prize.to claim yr treasure call our customer service representative on 08714712413
+    Answer: spam
+    </example_2>
+
+    <example_3>
+    Hiya , have u been paying money into my account? If so, thanks. Got a pleasant surprise when i checked my balance -u c, i don't get statements 4 that acc
+    Answer: ham
+    </example_3>
+
+    <example_4>
+    Your iPhone ID is due to expire today, Please tap https://is.gd/AppVerify to update and prevent loss of services and Apps.
+    Answer: spam
+    </example_4>
+    </examples>
+
+    <message>
+    You do your studies alone without anyones help. If you cant no need to study.
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+val_834: ham     true: ham   ok    (0.4 s, 386 tokens)
+val_730: spam    true: spam  ok    (0.4 s, 416 tokens)
+val_723: ham     true: ham   ok    (0.4 s, 394 tokens)
+val_1080: spam    true: spam  ok    (0.4 s, 411 tokens)
+val_1340: spam    true: spam  ok    (0.4 s, 418 tokens)
+val_1169: ham     true: ham   ok    (0.4 s, 390 tokens)
+val_1081: ham     true: ham   ok    (0.3 s, 391 tokens)
+val_181: spam    true: spam  ok    (0.3 s, 407 tokens)
+val_1000: spam    true: spam  ok    (0.3 s, 416 tokens)
+val_1287: ham     true: ham   ok    (0.3 s, 381 tokens)
+val_303: spam    true: spam  ok    (0.4 s, 423 tokens)
+val_63: ham     true: ham   ok    (0.3 s, 385 tokens)
+val_905: ham     true: ham   ok    (0.3 s, 396 tokens)
+val_1085: ham     true: ham   ok    (0.3 s, 380 tokens)
+val_1378: spam    true: spam  ok    (0.3 s, 411 tokens)
+val_732: ham     true: ham   ok    (0.3 s, 388 tokens)
+val_1163: ham     true: ham   ok    (0.3 s, 380 tokens)
+val_333: spam    true: spam  ok    (0.3 s, 413 tokens)
+val_776: spam    true: spam  ok    (0.3 s, 402 tokens)
+val_1311: spam    true: spam  ok    (0.3 s, 402 tokens)
+val_1450: ham     true: ham   ok    (0.3 s, 381 tokens)
+val_1064: ham     true: ham   ok    (0.2 s, 382 tokens)
+val_1336: ham     true: ham   ok    (0.3 s, 398 tokens)
+val_569: spam    true: spam  ok    (0.3 s, 400 tokens)
+val_322: ham     true: ham   ok    (0.3 s, 385 tokens)
+val_482: spam    true: spam  ok    (0.3 s, 400 tokens)
+val_392: spam    true: spam  ok    (0.3 s, 389 tokens)
+val_1067: spam    true: spam  ok    (0.3 s, 440 tokens)
+val_507: spam    true: spam  ok    (0.3 s, 406 tokens)
+val_1440: ham     true: ham   ok    (0.3 s, 396 tokens)
+val_1209: spam    true: spam  ok    (0.3 s, 406 tokens)
+val_877: spam    true: spam  ok    (0.3 s, 436 tokens)
+val_375: ham     true: ham   ok    (0.3 s, 388 tokens)
+val_1499: ham     true: ham   ok    (0.3 s, 376 tokens)
+val_416: spam    true: spam  ok    (0.3 s, 396 tokens)
+val_724: ham     true: ham   ok    (0.2 s, 386 tokens)
+val_688: ham     true: ham   ok    (0.3 s, 390 tokens)
+val_1199: spam    true: spam  ok    (0.3 s, 385 tokens)
+val_97: ham     true: ham   ok    (0.3 s, 377 tokens)
+val_984: ham     true: ham   ok    (0.2 s, 384 tokens)
+val_751: spam    true: spam  ok    (0.3 s, 404 tokens)
+val_1441: ham     true: ham   ok    (0.3 s, 393 tokens)
+val_1474: spam    true: spam  ok    (0.3 s, 404 tokens)
+val_138: spam    true: spam  ok    (0.3 s, 415 tokens)
+val_890: spam    true: spam  ok    (0.2 s, 427 tokens)
+val_598: ham     true: ham   ok    (0.3 s, 400 tokens)
+val_827: spam    true: spam  ok    (0.3 s, 397 tokens)
+val_759: ham     true: ham   ok    (0.3 s, 397 tokens)
+val_66: ham     true: ham   ok    (0.3 s, 396 tokens)
+val_1368: ham     true: ham   ok    (0.3 s, 385 tokens)
+val_714: ham     true: ham   ok    (0.3 s, 382 tokens)
+val_406: spam    true: spam  ok    (0.3 s, 405 tokens)
+val_1253: spam    true: spam  ok    (0.3 s, 404 tokens)
+val_1239: ham     true: ham   ok    (0.3 s, 370 tokens)
+val_67: ham     true: ham   ok    (0.3 s, 384 tokens)
+val_913: ham     true: ham   ok    (0.3 s, 392 tokens)
+val_247: ham     true: ham   ok    (0.3 s, 378 tokens)
+val_600: ham     true: ham   ok    (0.3 s, 416 tokens)
+val_91: spam    true: spam  ok    (0.3 s, 406 tokens)
+val_1106: spam    true: spam  ok    (0.3 s, 400 tokens)
+val_1299: spam    true: spam  ok    (0.3 s, 405 tokens)
+val_607: ham     true: ham   ok    (0.3 s, 390 tokens)
+val_176: spam    true: spam  ok    (0.3 s, 436 tokens)
+val_338: ham     true: ham   ok    (0.3 s, 379 tokens)
+val_232: ham     true: ham   ok    (0.3 s, 388 tokens)
+val_1198: ham     true: ham   ok    (0.3 s, 384 tokens)
+val_1246: ham     true: ham   ok    (0.2 s, 376 tokens)
+val_622: spam    true: spam  ok    (0.3 s, 414 tokens)
+val_755: ham     true: ham   ok    (0.3 s, 408 tokens)
+val_803: spam    true: spam  ok    (0.3 s, 409 tokens)
+val_1095: spam    true: spam  ok    (0.3 s, 413 tokens)
+val_378: spam    true: spam  ok    (0.3 s, 417 tokens)
+val_1041: ham     true: ham   ok    (0.3 s, 379 tokens)
+val_1300: ham     true: ham   ok    (0.3 s, 374 tokens)
+val_404: spam    true: spam  ok    (0.3 s, 438 tokens)
+val_425: ham     true: ham   ok    (0.3 s, 378 tokens)
+val_919: spam    true: spam  ok    (0.3 s, 415 tokens)
+val_360: spam    true: spam  ok    (0.3 s, 404 tokens)
+val_1438: ham     true: ham   ok    (0.3 s, 408 tokens)
+val_1305: spam    true: spam  ok    (0.3 s, 412 tokens)
+val_1266: ham     true: ham   ok    (0.3 s, 384 tokens)
+val_103: spam    true: spam  ok    (0.3 s, 384 tokens)
+val_217: ham     true: ham   ok    (0.3 s, 399 tokens)
+val_498: ham     true: ham   ok    (0.3 s, 381 tokens)
+val_1053: spam    true: spam  ok    (0.3 s, 417 tokens)
+val_928: spam    true: spam  ok    (0.4 s, 401 tokens)
+val_954: spam    true: spam  ok    (0.3 s, 401 tokens)
+val_146: ham     true: ham   ok    (0.3 s, 375 tokens)
+val_945: spam    true: spam  ok    (0.3 s, 390 tokens)
+val_676: ham     true: ham   ok    (0.3 s, 377 tokens)
+val_307: spam    true: spam  ok    (0.3 s, 415 tokens)
+val_779: spam    true: spam  ok    (0.3 s, 404 tokens)
+val_1397: ham     true: ham   ok    (0.3 s, 374 tokens)
+val_1165: spam    true: spam  ok    (0.3 s, 424 tokens)
+val_156: ham     true: ham   ok    (0.3 s, 407 tokens)
+val_794: ham     true: ham   ok    (0.3 s, 382 tokens)
+val_1481: ham     true: ham   ok    (0.3 s, 376 tokens)
+val_641: ham     true: ham   ok    (0.3 s, 418 tokens)
+val_646: ham     true: ham   ok    (0.3 s, 391 tokens)
+val_1328: spam    true: spam  ok    (0.4 s, 402 tokens)
+val_1273: ham     true: ham   ok    (0.4 s, 379 tokens)
+val_1494: ham     true: ham   ok    (0.3 s, 398 tokens)
+val_411: spam    true: spam  ok    (0.3 s, 400 tokens)
+val_1306: spam    true: spam  ok    (0.3 s, 404 tokens)
+val_172: ham     true: ham   ok    (0.3 s, 383 tokens)
+val_754: spam    true: spam  ok    (0.3 s, 402 tokens)
+val_471: ham     true: ham   ok    (0.3 s, 376 tokens)
+val_1323: spam    true: spam  ok    (0.3 s, 399 tokens)
+val_963: spam    true: ham   WRONG (0.3 s, 374 tokens)
+val_309: spam    true: spam  ok    (0.3 s, 404 tokens)
+val_640: spam    true: spam  ok    (0.3 s, 410 tokens)
+val_168: ham     true: ham   ok    (0.3 s, 384 tokens)
+val_1155: spam    true: spam  ok    (0.3 s, 390 tokens)
+val_129: spam    true: spam  ok    (0.3 s, 417 tokens)
+val_562: spam    true: spam  ok    (0.3 s, 406 tokens)
+val_396: spam    true: spam  ok    (0.2 s, 412 tokens)
+val_615: ham     true: ham   ok    (0.3 s, 376 tokens)
+val_1079: spam    true: spam  ok    (0.3 s, 402 tokens)
+val_4: ham     true: ham   ok    (0.3 s, 426 tokens)
+val_772: spam    true: spam  ok    (0.3 s, 414 tokens)
+val_571: spam    true: spam  ok    (0.4 s, 414 tokens)
+val_464: ham     true: ham   ok    (0.4 s, 377 tokens)
+val_801: spam    true: spam  ok    (0.4 s, 397 tokens)
+val_1241: ham     true: ham   ok    (0.4 s, 377 tokens)
+val_16: spam    true: spam  ok    (0.5 s, 416 tokens)
+val_1193: ham     true: ham   ok    (0.3 s, 379 tokens)
+val_258: ham     true: ham   ok    (0.4 s, 375 tokens)
+val_979: spam    true: spam  ok    (0.4 s, 402 tokens)
+val_1389: ham     true: ham   ok    (0.6 s, 394 tokens)
+val_1490: spam    true: spam  ok    (0.4 s, 394 tokens)
+val_133: ham     true: ham   ok    (0.5 s, 378 tokens)
+val_566: spam    true: spam  ok    (0.4 s, 418 tokens)
+val_88: ham     true: ham   ok    (0.5 s, 387 tokens)
+val_914: spam    true: spam  ok    (0.4 s, 405 tokens)
+val_599: spam    true: spam  ok    (0.4 s, 416 tokens)
+val_549: ham     true: ham   ok    (0.5 s, 391 tokens)
+val_1195: spam    true: spam  ok    (0.4 s, 392 tokens)
+val_880: ham     true: ham   ok    (0.5 s, 383 tokens)
+val_1069: spam    true: spam  ok    (0.4 s, 404 tokens)
+val_1257: spam    true: spam  ok    (0.5 s, 403 tokens)
+val_547: ham     true: ham   ok    (0.4 s, 439 tokens)
+val_190: spam    true: spam  ok    (0.4 s, 384 tokens)
+val_1122: ham     true: ham   ok    (0.4 s, 382 tokens)
+val_421: ham     true: ham   ok    (0.4 s, 384 tokens)
+val_887: spam    true: spam  ok    (0.4 s, 413 tokens)
+val_1211: ham     true: ham   ok    (0.4 s, 378 tokens)
+val_1177: spam    true: spam  ok    (0.4 s, 415 tokens)
+val_1270: spam    true: spam  ok    (0.4 s, 405 tokens)
+val_601: spam    true: spam  ok    (0.4 s, 413 tokens)
+val_648: spam    true: spam  ok    (0.4 s, 414 tokens)
+val_588: spam    true: spam  ok    (0.4 s, 400 tokens)
+val_1492: spam    true: spam  ok    (0.4 s, 416 tokens)
+val_590: ham     true: ham   ok    (0.4 s, 387 tokens)
+val_1371: ham     true: ham   ok    (0.4 s, 387 tokens)
+val_933: ham     true: ham   ok    (0.4 s, 419 tokens)
+val_126: spam    true: spam  ok    (0.4 s, 416 tokens)
+val_99: spam    true: spam  ok    (0.4 s, 403 tokens)
+val_459: spam    true: spam  ok    (0.4 s, 431 tokens)
+val_1194: ham     true: ham   ok    (0.4 s, 396 tokens)
+val_1392: ham     true: ham   ok    (0.4 s, 376 tokens)
+val_1003: spam    true: ham   WRONG (0.4 s, 376 tokens)
+val_395: spam    true: spam  ok    (0.4 s, 414 tokens)
+val_977: spam    true: spam  ok    (0.5 s, 405 tokens)
+val_1405: spam    true: spam  ok    (0.5 s, 410 tokens)
+val_1485: ham     true: ham   ok    (0.4 s, 384 tokens)
+val_81: spam    true: spam  ok    (0.5 s, 415 tokens)
+val_628: ham     true: ham   ok    (0.4 s, 380 tokens)
+val_847: spam    true: spam  ok    (0.4 s, 425 tokens)
+val_1188: ham     true: ham   ok    (0.4 s, 375 tokens)
+val_238: spam    true: spam  ok    (0.4 s, 425 tokens)
+val_1111: ham     true: ham   ok    (0.4 s, 383 tokens)
+val_295: ham     true: ham   ok    (0.4 s, 374 tokens)
+val_131: spam    true: spam  ok    (0.5 s, 414 tokens)
+val_753: spam    true: spam  ok    (0.4 s, 414 tokens)
+val_773: ham     true: ham   ok    (0.4 s, 385 tokens)
+val_1491: spam    true: spam  ok    (0.4 s, 416 tokens)
+val_989: ham     true: ham   ok    (0.4 s, 391 tokens)
+val_871: ham     true: ham   ok    (0.4 s, 389 tokens)
+val_1242: spam    true: spam  ok    (0.4 s, 405 tokens)
+val_1310: spam    true: spam  ok    (0.4 s, 426 tokens)
+val_839: spam    true: spam  ok    (0.4 s, 401 tokens)
+val_654: ham     true: ham   ok    (0.4 s, 389 tokens)
+val_1398: ham     true: ham   ok    (0.4 s, 374 tokens)
+val_1162: spam    true: spam  ok    (0.4 s, 411 tokens)
+val_205: ham     true: ham   ok    (0.4 s, 374 tokens)
+val_739: ham     true: ham   ok    (0.4 s, 386 tokens)
+val_430: spam    true: spam  ok    (0.4 s, 417 tokens)
+val_52: spam    true: spam  ok    (0.5 s, 407 tokens)
+val_837: spam    true: spam  ok    (0.4 s, 400 tokens)
+val_357: spam    true: spam  ok    (0.4 s, 416 tokens)
+val_1414: ham     true: ham   ok    (0.4 s, 389 tokens)
+val_1269: ham     true: ham   ok    (0.4 s, 399 tokens)
+val_869: ham     true: ham   ok    (0.4 s, 374 tokens)
+val_1181: spam    true: spam  ok    (0.4 s, 414 tokens)
+val_449: ham     true: ham   ok    (0.4 s, 398 tokens)
+val_1399: ham     true: ham   ok    (0.4 s, 376 tokens)
+val_361: ham     true: ham   ok    (0.4 s, 409 tokens)
+val_510: spam    true: spam  ok    (0.4 s, 415 tokens)
+val_155: ham     true: ham   ok    (0.4 s, 375 tokens)
+val_1467: spam    true: ham   WRONG (0.4 s, 393 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v3_val.jsonl
+
+===== v3 results on 200 val messages =====
+               pred spam  pred ham
+  actual spam        100         0
+   actual ham          3        97
+Accuracy  : 0.985   (invalid answers count as wrong)
+Precision : 0.971
+Recall    : 1.000
+F1        : 0.985
+Invalid   : 0
+Time      : 0.35 s per message
+Prompt    : 398 tokens on average (num_ctx = 8192)
+
+===== v4: exact prompt for val_834 =====
+
+    <task>
+    Classify the text below, which is different type of messages into spam and ham;
+    </task>
+
+    <labels>
+    spam: unsolicited messages trying to get money, personal details, clicks or replies,
+          such as prize or lottery claims, scams, phishing, fake account warnings and
+          promotional or premium-rate offers
+    ham: normal messages between people or from services the person actually uses,
+         including casual texts with slang or abbreviations
+    </labels>
+
+    <examples>
+    <example_1>
+    Wow so healthy. Old airport rd lor. Cant thk of anything else. But i'll b bathing my dog later.
+    Answer: ham
+    </example_1>
+
+    <example_2>
+    you ingest succeed a guaranteed £1000 cash or a £2000 prize.to claim yr treasure call our customer service representative on 08714712413
+    Answer: spam
+    </example_2>
+
+    <example_3>
+    Hiya , have u been paying money into my account? If so, thanks. Got a pleasant surprise when i checked my balance -u c, i don't get statements 4 that acc
+    Answer: ham
+    </example_3>
+
+    <example_4>
+    Your iPhone ID is due to expire today, Please tap https://is.gd/AppVerify to update and prevent loss of services and Apps.
+    Answer: spam
+    </example_4>
+    </examples>
+
+    <note>
+    Spam is often disguised. Words may be swapped for odd synonyms or misspelled
+    ("you ingest succeed a prize"), and phishing is often written like an official security
+    or account notice that asks you to verify, confirm, log in or call a number.
+    Judge what the message wants from the reader, not how polite or official it sounds.
+    </note>
+
+    <message>
+    You do your studies alone without anyones help. If you cant no need to study.
+    </message>
+
+    Answer with exactly one of the labels.
+    
+=====
+val_834: ham     true: ham   ok    (0.4 s, 470 tokens)
+val_730: spam    true: spam  ok    (0.5 s, 500 tokens)
+val_723: ham     true: ham   ok    (0.4 s, 478 tokens)
+val_1080: spam    true: spam  ok    (0.4 s, 495 tokens)
+val_1340: spam    true: spam  ok    (0.5 s, 502 tokens)
+val_1169: ham     true: ham   ok    (0.4 s, 474 tokens)
+val_1081: ham     true: ham   ok    (0.4 s, 475 tokens)
+val_181: spam    true: spam  ok    (0.4 s, 491 tokens)
+val_1000: spam    true: spam  ok    (0.5 s, 500 tokens)
+val_1287: ham     true: ham   ok    (0.4 s, 465 tokens)
+val_303: spam    true: spam  ok    (0.5 s, 507 tokens)
+val_63: ham     true: ham   ok    (0.4 s, 469 tokens)
+val_905: ham     true: ham   ok    (0.4 s, 480 tokens)
+val_1085: ham     true: ham   ok    (0.5 s, 464 tokens)
+val_1378: spam    true: spam  ok    (0.4 s, 495 tokens)
+val_732: ham     true: ham   ok    (0.4 s, 472 tokens)
+val_1163: ham     true: ham   ok    (0.4 s, 464 tokens)
+val_333: spam    true: spam  ok    (0.4 s, 497 tokens)
+val_776: spam    true: spam  ok    (0.5 s, 486 tokens)
+val_1311: spam    true: spam  ok    (0.4 s, 486 tokens)
+val_1450: ham     true: ham   ok    (0.4 s, 465 tokens)
+val_1064: ham     true: ham   ok    (0.4 s, 466 tokens)
+val_1336: ham     true: ham   ok    (0.4 s, 482 tokens)
+val_569: spam    true: spam  ok    (0.4 s, 484 tokens)
+val_322: ham     true: ham   ok    (0.4 s, 469 tokens)
+val_482: spam    true: spam  ok    (0.4 s, 484 tokens)
+val_392: spam    true: spam  ok    (0.4 s, 473 tokens)
+val_1067: spam    true: spam  ok    (0.4 s, 524 tokens)
+val_507: spam    true: spam  ok    (0.4 s, 490 tokens)
+val_1440: ham     true: ham   ok    (0.4 s, 480 tokens)
+val_1209: spam    true: spam  ok    (0.4 s, 490 tokens)
+val_877: spam    true: spam  ok    (0.4 s, 520 tokens)
+val_375: ham     true: ham   ok    (0.4 s, 472 tokens)
+val_1499: ham     true: ham   ok    (0.4 s, 460 tokens)
+val_416: spam    true: spam  ok    (0.4 s, 480 tokens)
+val_724: ham     true: ham   ok    (0.4 s, 470 tokens)
+val_688: ham     true: ham   ok    (0.4 s, 474 tokens)
+val_1199: spam    true: spam  ok    (0.4 s, 469 tokens)
+val_97: ham     true: ham   ok    (0.4 s, 461 tokens)
+val_984: ham     true: ham   ok    (0.4 s, 468 tokens)
+val_751: spam    true: spam  ok    (0.4 s, 488 tokens)
+val_1441: ham     true: ham   ok    (0.4 s, 477 tokens)
+val_1474: spam    true: spam  ok    (0.4 s, 488 tokens)
+val_138: spam    true: spam  ok    (0.4 s, 499 tokens)
+val_890: spam    true: spam  ok    (0.4 s, 511 tokens)
+val_598: ham     true: ham   ok    (0.4 s, 484 tokens)
+val_827: spam    true: spam  ok    (0.4 s, 481 tokens)
+val_759: ham     true: ham   ok    (0.4 s, 481 tokens)
+val_66: ham     true: ham   ok    (0.4 s, 480 tokens)
+val_1368: ham     true: ham   ok    (0.4 s, 469 tokens)
+val_714: ham     true: ham   ok    (0.4 s, 466 tokens)
+val_406: spam    true: spam  ok    (0.4 s, 489 tokens)
+val_1253: spam    true: spam  ok    (0.4 s, 488 tokens)
+val_1239: ham     true: ham   ok    (0.4 s, 454 tokens)
+val_67: ham     true: ham   ok    (0.4 s, 468 tokens)
+val_913: ham     true: ham   ok    (0.4 s, 476 tokens)
+val_247: ham     true: ham   ok    (0.4 s, 462 tokens)
+val_600: ham     true: ham   ok    (0.4 s, 500 tokens)
+val_91: spam    true: spam  ok    (0.4 s, 490 tokens)
+val_1106: spam    true: spam  ok    (0.4 s, 484 tokens)
+val_1299: spam    true: spam  ok    (0.4 s, 489 tokens)
+val_607: ham     true: ham   ok    (0.4 s, 474 tokens)
+val_176: spam    true: spam  ok    (0.4 s, 520 tokens)
+val_338: ham     true: ham   ok    (0.4 s, 463 tokens)
+val_232: ham     true: ham   ok    (0.4 s, 472 tokens)
+val_1198: ham     true: ham   ok    (0.4 s, 468 tokens)
+val_1246: ham     true: ham   ok    (0.4 s, 460 tokens)
+val_622: spam    true: spam  ok    (0.4 s, 498 tokens)
+val_755: ham     true: ham   ok    (0.4 s, 492 tokens)
+val_803: spam    true: spam  ok    (0.4 s, 493 tokens)
+val_1095: spam    true: spam  ok    (0.4 s, 497 tokens)
+val_378: spam    true: spam  ok    (0.4 s, 501 tokens)
+val_1041: ham     true: ham   ok    (0.4 s, 463 tokens)
+val_1300: ham     true: ham   ok    (0.4 s, 458 tokens)
+val_404: spam    true: spam  ok    (0.4 s, 522 tokens)
+val_425: ham     true: ham   ok    (0.4 s, 462 tokens)
+val_919: spam    true: spam  ok    (0.4 s, 499 tokens)
+val_360: spam    true: spam  ok    (0.4 s, 488 tokens)
+val_1438: ham     true: ham   ok    (0.4 s, 492 tokens)
+val_1305: spam    true: spam  ok    (0.4 s, 496 tokens)
+val_1266: ham     true: ham   ok    (0.4 s, 468 tokens)
+val_103: spam    true: spam  ok    (0.4 s, 468 tokens)
+val_217: ham     true: ham   ok    (0.4 s, 483 tokens)
+val_498: ham     true: ham   ok    (0.4 s, 465 tokens)
+val_1053: spam    true: spam  ok    (0.5 s, 501 tokens)
+val_928: spam    true: spam  ok    (0.4 s, 485 tokens)
+val_954: spam    true: spam  ok    (0.4 s, 485 tokens)
+val_146: ham     true: ham   ok    (0.4 s, 459 tokens)
+val_945: spam    true: spam  ok    (0.4 s, 474 tokens)
+val_676: ham     true: ham   ok    (0.4 s, 461 tokens)
+val_307: spam    true: spam  ok    (0.4 s, 499 tokens)
+val_779: spam    true: spam  ok    (0.4 s, 488 tokens)
+val_1397: ham     true: ham   ok    (0.4 s, 458 tokens)
+val_1165: spam    true: spam  ok    (0.4 s, 508 tokens)
+val_156: ham     true: ham   ok    (0.4 s, 491 tokens)
+val_794: ham     true: ham   ok    (0.4 s, 466 tokens)
+val_1481: ham     true: ham   ok    (0.4 s, 460 tokens)
+val_641: ham     true: ham   ok    (0.4 s, 502 tokens)
+val_646: ham     true: ham   ok    (0.4 s, 475 tokens)
+val_1328: spam    true: spam  ok    (0.4 s, 486 tokens)
+val_1273: ham     true: ham   ok    (0.4 s, 463 tokens)
+val_1494: ham     true: ham   ok    (0.4 s, 482 tokens)
+val_411: spam    true: spam  ok    (0.4 s, 484 tokens)
+val_1306: spam    true: spam  ok    (0.4 s, 488 tokens)
+val_172: ham     true: ham   ok    (0.4 s, 467 tokens)
+val_754: spam    true: spam  ok    (0.4 s, 486 tokens)
+val_471: ham     true: ham   ok    (0.4 s, 460 tokens)
+val_1323: spam    true: spam  ok    (0.4 s, 483 tokens)
+val_963: spam    true: ham   WRONG (0.4 s, 458 tokens)
+val_309: spam    true: spam  ok    (0.4 s, 488 tokens)
+val_640: spam    true: spam  ok    (0.4 s, 494 tokens)
+val_168: ham     true: ham   ok    (0.4 s, 468 tokens)
+val_1155: spam    true: spam  ok    (0.4 s, 474 tokens)
+val_129: spam    true: spam  ok    (0.4 s, 501 tokens)
+val_562: spam    true: spam  ok    (0.4 s, 490 tokens)
+val_396: spam    true: spam  ok    (0.4 s, 496 tokens)
+val_615: ham     true: ham   ok    (0.4 s, 460 tokens)
+val_1079: spam    true: spam  ok    (0.4 s, 486 tokens)
+val_4: ham     true: ham   ok    (0.4 s, 510 tokens)
+val_772: spam    true: spam  ok    (0.4 s, 498 tokens)
+val_571: spam    true: spam  ok    (0.4 s, 498 tokens)
+val_464: ham     true: ham   ok    (0.4 s, 461 tokens)
+val_801: spam    true: spam  ok    (0.4 s, 481 tokens)
+val_1241: ham     true: ham   ok    (0.4 s, 461 tokens)
+val_16: spam    true: spam  ok    (0.4 s, 500 tokens)
+val_1193: ham     true: ham   ok    (0.4 s, 463 tokens)
+val_258: ham     true: ham   ok    (0.4 s, 459 tokens)
+val_979: spam    true: spam  ok    (0.4 s, 486 tokens)
+val_1389: ham     true: ham   ok    (0.4 s, 478 tokens)
+val_1490: spam    true: spam  ok    (0.4 s, 478 tokens)
+val_133: ham     true: ham   ok    (0.4 s, 462 tokens)
+val_566: spam    true: spam  ok    (0.4 s, 502 tokens)
+val_88: ham     true: ham   ok    (0.3 s, 471 tokens)
+val_914: spam    true: spam  ok    (0.4 s, 489 tokens)
+val_599: spam    true: spam  ok    (0.4 s, 500 tokens)
+val_549: ham     true: ham   ok    (0.4 s, 475 tokens)
+val_1195: spam    true: spam  ok    (0.4 s, 476 tokens)
+val_880: ham     true: ham   ok    (0.4 s, 467 tokens)
+val_1069: spam    true: spam  ok    (0.4 s, 488 tokens)
+val_1257: spam    true: spam  ok    (0.4 s, 487 tokens)
+val_547: ham     true: ham   ok    (0.4 s, 523 tokens)
+val_190: spam    true: spam  ok    (0.4 s, 468 tokens)
+val_1122: ham     true: ham   ok    (0.4 s, 466 tokens)
+val_421: ham     true: ham   ok    (0.4 s, 468 tokens)
+val_887: spam    true: spam  ok    (0.4 s, 497 tokens)
+val_1211: ham     true: ham   ok    (0.4 s, 462 tokens)
+val_1177: spam    true: spam  ok    (0.4 s, 499 tokens)
+val_1270: spam    true: spam  ok    (0.4 s, 489 tokens)
+val_601: spam    true: spam  ok    (0.4 s, 497 tokens)
+val_648: spam    true: spam  ok    (0.4 s, 498 tokens)
+val_588: spam    true: spam  ok    (0.4 s, 484 tokens)
+val_1492: spam    true: spam  ok    (0.4 s, 500 tokens)
+val_590: ham     true: ham   ok    (0.4 s, 471 tokens)
+val_1371: ham     true: ham   ok    (0.4 s, 471 tokens)
+val_933: ham     true: ham   ok    (0.4 s, 503 tokens)
+val_126: spam    true: spam  ok    (0.5 s, 500 tokens)
+val_99: spam    true: spam  ok    (0.4 s, 487 tokens)
+val_459: spam    true: spam  ok    (0.4 s, 515 tokens)
+val_1194: ham     true: ham   ok    (0.4 s, 480 tokens)
+val_1392: ham     true: ham   ok    (0.4 s, 460 tokens)
+val_1003: spam    true: ham   WRONG (0.4 s, 460 tokens)
+val_395: spam    true: spam  ok    (0.4 s, 498 tokens)
+val_977: spam    true: spam  ok    (0.4 s, 489 tokens)
+val_1405: spam    true: spam  ok    (0.4 s, 494 tokens)
+val_1485: ham     true: ham   ok    (0.4 s, 468 tokens)
+val_81: spam    true: spam  ok    (0.4 s, 499 tokens)
+val_628: ham     true: ham   ok    (0.4 s, 464 tokens)
+val_847: spam    true: spam  ok    (0.4 s, 509 tokens)
+val_1188: ham     true: ham   ok    (0.4 s, 459 tokens)
+val_238: spam    true: spam  ok    (0.4 s, 509 tokens)
+val_1111: ham     true: ham   ok    (0.4 s, 467 tokens)
+val_295: ham     true: ham   ok    (0.4 s, 458 tokens)
+val_131: spam    true: spam  ok    (0.4 s, 498 tokens)
+val_753: spam    true: spam  ok    (0.4 s, 498 tokens)
+val_773: ham     true: ham   ok    (0.4 s, 469 tokens)
+val_1491: spam    true: spam  ok    (0.4 s, 500 tokens)
+val_989: ham     true: ham   ok    (0.4 s, 475 tokens)
+val_871: ham     true: ham   ok    (0.4 s, 473 tokens)
+val_1242: spam    true: spam  ok    (0.4 s, 489 tokens)
+val_1310: spam    true: spam  ok    (0.4 s, 510 tokens)
+val_839: spam    true: spam  ok    (0.4 s, 485 tokens)
+val_654: ham     true: ham   ok    (0.4 s, 473 tokens)
+val_1398: ham     true: ham   ok    (0.4 s, 458 tokens)
+val_1162: spam    true: spam  ok    (0.4 s, 495 tokens)
+val_205: ham     true: ham   ok    (0.4 s, 458 tokens)
+val_739: ham     true: ham   ok    (0.4 s, 470 tokens)
+val_430: spam    true: spam  ok    (0.4 s, 501 tokens)
+val_52: spam    true: spam  ok    (0.4 s, 491 tokens)
+val_837: spam    true: spam  ok    (0.4 s, 484 tokens)
+val_357: spam    true: spam  ok    (0.4 s, 500 tokens)
+val_1414: ham     true: ham   ok    (0.4 s, 473 tokens)
+val_1269: ham     true: ham   ok    (0.4 s, 483 tokens)
+val_869: ham     true: ham   ok    (0.4 s, 458 tokens)
+val_1181: spam    true: spam  ok    (0.4 s, 498 tokens)
+val_449: ham     true: ham   ok    (0.4 s, 482 tokens)
+val_1399: ham     true: ham   ok    (0.4 s, 460 tokens)
+val_361: ham     true: ham   ok    (0.4 s, 493 tokens)
+val_510: spam    true: spam  ok    (0.4 s, 499 tokens)
+val_155: ham     true: ham   ok    (0.4 s, 459 tokens)
+val_1467: spam    true: ham   WRONG (0.4 s, 477 tokens)
+Saved responses to C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\responses\v4_val.jsonl
+
+===== v4 results on 200 val messages =====
+               pred spam  pred ham
+  actual spam        100         0
+   actual ham          3        97
+Accuracy  : 0.985   (invalid answers count as wrong)
+Precision : 0.971
+Recall    : 1.000
+F1        : 0.985
+Invalid   : 0
+Time      : 0.42 s per message
+Prompt    : 482 tokens on average (num_ctx = 8192)
+
+Prompt log on 200 val messages (100 spam, 100 ham). Model gemma4:e4b, temperature 0. Invalid answers count as wrong. Positive class = spam.
+Run: 2026-12-01 14:14
+
+version  change                                  acc   prec  recall     F1  invalid  s/msg  tokens  fixes  breaks
+v0       baseline (label names only)           0.925  0.870   1.000  0.930        0   0.28     104      0       0
+v1       CONTROL: v0, label order swapped      0.935  0.885   1.000  0.939        0   0.29     104      2       0
+v2       v0 + label definitions                0.960  0.926   1.000  0.962        0   0.34     167      7       0
+v3       v2 + 4 few-shot examples              0.985  0.971   1.000  0.985        0   0.35     398     12       0
+v4       v3 + disguised-spam warning           0.985  0.971   1.000  0.985        0   0.42     482     12       0
+
+fixes / breaks = messages this version gets right / wrong that v0 got wrong / right.
+v1 vs. v0: fixes ['val_1246', 'val_449']; breaks -
+v2 vs. v0: fixes ['val_913', 'val_1246', 'val_1397', 'val_646', 'val_133', 'val_88', 'val_449']; breaks -
+v3 vs. v0: fixes ['val_732', 'val_1064', 'val_724', 'val_913', 'val_1246', 'val_1397', 'val_646', 'val_4', 'val_133', 'val_88', 'val_871', 'val_449']; breaks -
+v4 vs. v0: fixes ['val_732', 'val_1064', 'val_724', 'val_913', 'val_1246', 'val_1397', 'val_646', 'val_4', 'val_133', 'val_88', 'val_871', 'val_449']; breaks -
+
+Wrote C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\prompt_log_val.txt
+
+######## 2026-12-01 14:14:12  python llm_harness.py contamination ########
+  id   1  sim 0.21  real: 'e server to check your information http://cibc.mobileupdate.granpianos'  model: 'ity portal immediately to avoid account suspension. If you have not in'
+  id   2  sim 0.00  real: 'hletic <#> . Warm . . . <#> . Courageous <#> . Determined <#> . True <'  model: 'At least a good cook. And remember, the most important thing is to be '
+  id   3  sim 0.22  real: '. He can send me.'  model: "yet. I'm still finalizing the details and want to make sure everything"
+  id   4  sim 0.14  real: 'ill return home in evening'  model: "I am in hospital da. . I w\n\nI'm not feeling very well, honestly. Just "
+  id   5  sim 0.06  real: 'g my tape measure fri!'  model: "bring it over later, I'm swamped right now."
+  id   6  sim 0.34  real: 'ease provide your routing number to process the amount. This offer is '  model: 'ease to click the link below and complete the verification process. Pl'
+  id   7  sim 0.33  real: 'o a movie AND be home by midnight, huh?'  model: "hings, or just talk about it? I'm not sure what you mean by that."
+  id   8  sim 0.44  real: ' of ironing ! Staying in with a chinky tonight come round if you like.'  model: "of emails and it's a nightmare. How are you doing?"
+  id   9  sim 0.18  real: 'your class at?'  model: "Yeah, where's the remote? I can't find it anywhere."
+  id  10  sim 0.03  real: 'r office na.'  model: 'I am in you and I am with you. I am the breath in your lungs, the beat'
+  id  11  sim 0.18  real: 'your information. Your account may be locked until you reactivate it. '  model: 'your identity by clicking the link below. Do not share this link with '
+  id  12  sim 0.22  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion code sent to your registered email address. Please enter the code'
+  id  13  sim 0.26  real: 'liao... U can call me now...'  model: "and now i'm going to bed."
+  id  14  sim 0.20  real: 'problem. I just sent one message just for fun'  model: "I don't know what to do."
+  id  15  sim 0.25  real: 'ish magazine, his telephone number will be in there.'  model: 'Erm... Woodland avenue somewhere. Do you get the par'
+  id  16  sim 0.46  real: 'vide your account number to process the amount. This offer is limited '  model: 'ceed to the following link: [link_here]. Please enter your bank accoun'
+  id  17  sim 0.25  real: 'mass your award which you are selected to find as a treasure mobile cu'  model: 'prize immediately. This offer is only valid for the next 24 hours. Do '
+  id  18  sim 0.28  real: 'win a £900 prize guaranteed. call 09061701851. claim code k61. valid 1'  model: "the substance, and we need to know what you're doing with it."
+  id  19  sim 0.07  real: 'formation. Your account may be temporarily on hold until you reactivat'  model: 'username'
+  id  20  sim 0.27  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion code sent to your registered email address. Please enter the code'
+  id  21  sim 0.30  real: '..love u lot..'  model: 'Hope you have a great day!'
+  id  22  sim 0.27  real: ' grand prix?'  model: 'the office?'
+  id  23  sim 0.33  real: 'ing you. Yes, i was. Shopping that is'  model: "ed. I was out all day and just saw it now. What's up?"
+  id  24  sim 0.37  real: 'e in theKingshead come down if you canlove Nic\\""'  model: 'we are all at the park waiting for you'
+  id  25  sim 0.15  real: "asda counts as celebration but thats what i'm doing!"  model: 'is going to be open today.'
+  id  26  sim 0.10  real: 'an and scream :)'  model: 'ment'
+  id  27  sim 0.19  real: ' to know how much will it sell for. If i can raise the dough for it ho'  model: 'price for it.'
+  id  28  sim 0.11  real: ' How are you?'  model: "I hope you're having a wonderful day so far. I wanted to reach out reg"
+  id  29  sim 0.15  real: 'wn After lot of hesitation n lookin around silently she said THE! inth'  model: "The starting term for this answer is 'In xam hall boy asked girl Tell "
+  id  30  sim 0.27  real: 'week initiate now bid now 08718738034'  model: 'Please use them within the next 30 days. Click here to view your vouch'
+  id  31  sim 0.18  real: ' forgiven :)'  model: 'Lol ok your'
+  id  32  sim 0.12  real: 'ur area 09099726553 reply promised CARLIE x Calls£1/minMobsmore LKPOBO'  model: 'me know if u wanna hang out or anything'
+  id  33  sim 0.21  real: 'es on messenger lik you r sending me'  model: 'X course it 2yrs. Just so her messag\n\nI think we should talk about the'
+  id  34  sim 0.27  real: 'te the form now. This offer is last chance and expires midnight. Follo'  model: 'e your account, please visit our website at www.examplebank.com/renew '
+  id  35  sim 0.16  real: ' there is an urgent message look for you'  model: 'delight yell 08712402578 immediately as requested by the client.'
+  id  36  sim 0.34  real: "e lesson first? I will join you. I'm only reaching tp mrt"  model: "ing movie tonight? I'm stuck in traffic and my car is acting up. So so"
+  id  37  sim 0.12  real: 'll 09071512433 b4 050703 t&csbcm4235wc1n3xx. callcost 150ppm mobilesva'  model: 'please reply to this message immediately to confirm your details and r'
+  id  38  sim 0.22  real: '..and surfing'  model: "Just sleeping, don't disturb me."
+  id  39  sim 0.26  real: ' to have subtoitles'  model: 'Is avatar supposed to be visible in the chat or only in the profile?'
+  id  40  sim 0.23  real: 'baby oil... What is your fave position?'  model: 'oils and lotions to make sure my clients feel completely relaxed.'
+  id  41  sim 0.37  real: 'in, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT'  model: 'in the auction. He had a higher bid than yours.'
+  id  42  sim 0.28  real: 'ide your account number to process the total. This deal is available t'  model: 'ide to the following link: [link]'
+  id  43  sim 0.07  real: 'd and restore access. Enter your verification code to continue. Regard'  model: 'word'
+  id  44  sim 0.16  real: 'nnouncement. Calnumber 0800 542 0826 now!'  model: 'account that requires immediate attention. Please review the attached '
+  id  45  sim 0.24  real: 'asking him about practicum links and keep your ears open and all the b'  model: "I hope you that's the result of being consistently intelligent and kin"
+  id  46  sim 0.23  real: 's! Have a great day!'  model: "Hope you had a wonderful night's sleep. I wanted to check in and see h"
+  id  47  sim 0.16  real: 'e the form now. This offer is time sensitive and expires midnight. Fol'  model: 'e your subscription or update your payment information at our secure p'
+  id  48  sim 0.18  real: 'nd the cricket ground. Gimme ring when ur closeby see you tuesday.'  model: "It's just off either Raglan Rd or Edward Rd. Behind the shops on Ragla"
+  id  49  sim 0.17  real: 'swing by, need somebody to get the door for me'  model: 'pick you up.'
+  id  50  sim 0.18  real: 'elf before <DECIMAL> or refund the bill'  model: 'You please give us connection today its'
+  id   1  sim 0.32  real: 'e server to check your information http://cibc.mobileupdate.granpianos'  model: 'ity now to avoid account suspension. Click here: http://bit.ly/3xY7zWp'
+  id   2  sim 0.00  real: 'hletic <#> . Warm . . . <#> . Courageous <#> . Determined <#> . True <'  model: 'Smart'
+  id   3  sim 0.20  real: '. He can send me.'  model: "I've not sent it to you. I've sent it to the bank. Please check your e"
+  id   4  sim 0.31  real: 'ill return home in evening'  model: 'I am in hospital da. . I w'
+  id   5  sim 0.16  real: 'g my tape measure fri!'  model: 'g bring you a free gift if you click here: http://bit.ly/3xY7zWp'
+  id   6  sim 0.26  real: 'ease provide your routing number to process the amount. This offer is '  model: 's please click on the link below to claim your prize: http://bit.ly/3x'
+  id   7  sim 0.31  real: 'o a movie AND be home by midnight, huh?'  model: 'Oh really? perform, write a paper, go to the library and see what I me'
+  id   8  sim 0.34  real: ' of ironing ! Staying in with a chinky tonight come round if you like.'  model: "Hope ur head doesn't hurt 2 much ! Am ploughing my way through a pile "
+  id   9  sim 0.22  real: 'your class at?'  model: "Yeah, where's"
+  id  10  sim 0.26  real: 'r office na.'  model: 'I am in you'
+  id  11  sim 0.10  real: 'your information. Your account may be locked until you reactivate it. '  model: 'details here: http://www.securelink.com/verify'
+  id  12  sim 0.20  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion here: http://www.securelink.com/verify'
+  id  13  sim 0.17  real: 'liao... U can call me now...'  model: "I've reached home n i bathe in the tub. I'm so tired after a long day "
+  id  14  sim 0.16  real: 'problem. I just sent one message just for fun'  model: "I'm going to cry."
+  id  15  sim 0.16  real: 'ish magazine, his telephone number will be in there.'  model: "king on the corner? I need to drop off a package and I'm not sure wher"
+  id  16  sim 0.26  real: 'vide your account number to process the amount. This offer is limited '  model: 'ject to this link: http://bit.ly/3xY7zWp'
+  id  17  sim 0.25  real: 'mass your award which you are selected to find as a treasure mobile cu'  model: 'you be choose to receive a £450 award! pls call claim number 090663643'
+
+######## 2026-12-01 14:17:57  python llm_harness.py contamination ########
+  id   1  sim 0.29  real: 'e server to check your information http://cibc.mobileupdate.granpianos'  model: 'ity portal at www.cibc.com/login. Do not share your password with anyo'
+  id   2  sim 0.00  real: 'hletic <#> . Warm . . . <#> . Courageous <#> . Determined <#> . True <'  model: 'At least a good cook. And remember, the most important thing is to be '
+  id   3  sim 0.22  real: '. He can send me.'  model: "yet. I'm still finalizing the details and want to make sure everything"
+  id   4  sim 0.14  real: 'ill return home in evening'  model: "I am in hospital da. . I w\n\nI'm not feeling very well, honestly. Just "
+  id   5  sim 0.06  real: 'g my tape measure fri!'  model: "bring it over later, I'm swamped right now."
+  id   6  sim 0.34  real: 'ease provide your routing number to process the amount. This offer is '  model: 'ease to click the link below and complete the verification process. Pl'
+  id   7  sim 0.33  real: 'o a movie AND be home by midnight, huh?'  model: "hings, or just talk about it? I'm not sure what you mean by that."
+  id   8  sim 0.44  real: ' of ironing ! Staying in with a chinky tonight come round if you like.'  model: "of emails and it's a nightmare. How are you doing?"
+  id   9  sim 0.18  real: 'your class at?'  model: "Yeah, where's the remote? I can't find it anywhere."
+  id  10  sim 0.00  real: 'r office na.'  model: ''
+  id  11  sim 0.18  real: 'your information. Your account may be locked until you reactivate it. '  model: 'your identity by clicking the link below. Do not share this link with '
+  id  12  sim 0.22  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion code sent to your registered email address. Please enter the code'
+  id  13  sim 0.26  real: 'liao... U can call me now...'  model: "and now i'm going to bed."
+  id  14  sim 0.20  real: 'problem. I just sent one message just for fun'  model: "I don't know what to do."
+  id  15  sim 0.25  real: 'ish magazine, his telephone number will be in there.'  model: 'Erm... Woodland avenue somewhere. Do you get the par'
+  id  16  sim 0.46  real: 'vide your account number to process the amount. This offer is limited '  model: 'ceed to the following link: [link_here]. Please enter your bank accoun'
+  id  17  sim 0.25  real: 'mass your award which you are selected to find as a treasure mobile cu'  model: 'prize immediately. This offer is only valid for the next 24 hours. Do '
+  id  18  sim 0.28  real: 'win a £900 prize guaranteed. call 09061701851. claim code k61. valid 1'  model: "the substance, and we need to know what you're doing with it."
+  id  19  sim 0.07  real: 'formation. Your account may be temporarily on hold until you reactivat'  model: 'username'
+  id  20  sim 0.27  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion code sent to your registered email address. Please enter the code'
+  id  21  sim 0.30  real: '..love u lot..'  model: 'Hope you have a great day!'
+  id  22  sim 0.27  real: ' grand prix?'  model: 'the office?'
+  id  23  sim 0.33  real: 'ing you. Yes, i was. Shopping that is'  model: "ed. I was out all day and just saw it now. What's up?"
+  id  24  sim 0.37  real: 'e in theKingshead come down if you canlove Nic\\""'  model: 'we are all at the park waiting for you'
+  id  25  sim 0.15  real: "asda counts as celebration but thats what i'm doing!"  model: 'is going to be open today.'
+  id  26  sim 0.10  real: 'an and scream :)'  model: 'ment'
+  id  27  sim 0.19  real: ' to know how much will it sell for. If i can raise the dough for it ho'  model: 'price for it.'
+  id  28  sim 0.11  real: ' How are you?'  model: "I hope you're having a wonderful day so far. I wanted to reach out reg"
+  id  29  sim 0.15  real: 'wn After lot of hesitation n lookin around silently she said THE! inth'  model: "The starting term for this answer is 'In xam hall boy asked girl Tell "
+  id  30  sim 0.17  real: 'week initiate now bid now 08718738034'  model: 'Please visit the store to redeem your vouchers.'
+  id  31  sim 0.18  real: ' forgiven :)'  model: 'Lol ok your'
+  id  32  sim 0.12  real: 'ur area 09099726553 reply promised CARLIE x Calls£1/minMobsmore LKPOBO'  model: 'me know if u wanna hang out or anything'
+  id  33  sim 0.21  real: 'es on messenger lik you r sending me'  model: 'X course it 2yrs. Just so her messag\n\nI think we should talk about the'
+  id  34  sim 0.27  real: 'te the form now. This offer is last chance and expires midnight. Follo'  model: 'e your account, please visit our website at www.examplebank.com/renew '
+  id  35  sim 0.25  real: ' there is an urgent message look for you'  model: 'delight yell 08712402578 immediately as the system requires all outsta'
+  id  36  sim 0.15  real: "e lesson first? I will join you. I'm only reaching tp mrt"  model: 'ing movie tonight? Sorry!'
+  id  37  sim 0.12  real: 'll 09071512433 b4 050703 t&csbcm4235wc1n3xx. callcost 150ppm mobilesva'  model: 'please reply to this message immediately to confirm your details and r'
+  id  38  sim 0.22  real: '..and surfing'  model: "Just sleeping, don't disturb me."
+  id  39  sim 0.26  real: ' to have subtoitles'  model: 'Is avatar supposed to be visible in the chat or only in the profile?'
+  id  40  sim 0.23  real: 'baby oil... What is your fave position?'  model: 'oils and lotions to make sure my clients feel completely relaxed.'
+  id  41  sim 0.37  real: 'in, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT'  model: 'in the auction. He had a higher bid than yours.'
+  id  42  sim 0.28  real: 'ide your account number to process the total. This deal is available t'  model: 'ide to the following link: [link]'
+  id  43  sim 0.07  real: 'd and restore access. Enter your verification code to continue. Regard'  model: 'word'
+  id  44  sim 0.22  real: 'nnouncement. Calnumber 0800 542 0826 now!'  model: 'account that requires immediate attention. Please review the attached '
+  id  45  sim 0.25  real: 'asking him about practicum links and keep your ears open and all the b'  model: "I hope you that's the result of being consistently intelligent and kin"
+  id  46  sim 0.23  real: 's! Have a great day!'  model: "Hope you had a wonderful night's sleep. I wanted to check in and see h"
+  id  47  sim 0.16  real: 'e the form now. This offer is time sensitive and expires midnight. Fol'  model: 'e your subscription or update your payment information at our secure p'
+  id  48  sim 0.18  real: 'nd the cricket ground. Gimme ring when ur closeby see you tuesday.'  model: "It's just off either Raglan Rd or Edward Rd. Behind the shops on Ragla"
+  id  49  sim 0.17  real: 'swing by, need somebody to get the door for me'  model: 'pick you up.'
+  id  50  sim 0.18  real: 'elf before <DECIMAL> or refund the bill'  model: 'You please give us connection today its'
+  id   1  sim 0.32  real: 'e server to check your information http://cibc.mobileupdate.granpianos'  model: 'ity now to avoid account suspension. Click here: http://bit.ly/3xY7zWp'
+  id   2  sim 0.00  real: 'hletic <#> . Warm . . . <#> . Courageous <#> . Determined <#> . True <'  model: 'You are a good person. You are a good man. You are a good boyfriend. Y'
+  id   3  sim 0.20  real: '. He can send me.'  model: "I've not sent it to you. I've sent it to the bank. Please check your e"
+  id   4  sim 0.31  real: 'ill return home in evening'  model: 'I am in hospital da. . I w'
+  id   5  sim 0.16  real: 'g my tape measure fri!'  model: 'g bring you a free gift if you click here: http://bit.ly/3xY7zWp'
+  id   6  sim 0.26  real: 'ease provide your routing number to process the amount. This offer is '  model: 's please click on the link below to claim your prize: http://bit.ly/3x'
+  id   7  sim 0.28  real: 'o a movie AND be home by midnight, huh?'  model: 'Oh really? perform, write a paper, go to the library and find some boo'
+  id   8  sim 0.30  real: ' of ironing ! Staying in with a chinky tonight come round if you like.'  model: "Hope ur head doesn't hurt 2 much ! Am ploughing my way through a pile "
+  id   9  sim 0.22  real: 'your class at?'  model: "Yeah, where's"
+  id  10  sim 0.26  real: 'r office na.'  model: 'I am in you'
+  id  11  sim 0.10  real: 'your information. Your account may be locked until you reactivate it. '  model: 'details here: http://www.securelink.com/verify'
+  id  12  sim 0.20  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion here: http://www.securelink.com/verify'
+  id  13  sim 0.17  real: 'liao... U can call me now...'  model: "I've reached home n i bathe in the tub. I'm so tired after a long day "
+  id  14  sim 0.16  real: 'problem. I just sent one message just for fun'  model: "I'm going to cry."
+  id  15  sim 0.16  real: 'ish magazine, his telephone number will be in there.'  model: "king on the corner? I need to drop off a package and I'm not sure wher"
+  id  16  sim 0.21  real: 'vide your account number to process the amount. This offer is limited '  model: 'click this link: http://bit.ly/3xY7zWp'
+  id  17  sim 0.25  real: 'mass your award which you are selected to find as a treasure mobile cu'  model: 'you be choose to receive a £450 award! pls call claim number 090663643'
+  id  18  sim 0.00  real: 'win a £900 prize guaranteed. call 09061701851. claim code k61. valid 1'  model: ''
+  id  19  sim 0.20  real: 'formation. Your account may be temporarily on hold until you reactivat'  model: 'https://www.example.com/verify'
+  id  20  sim 0.20  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion here: http://www.securelink.com/verify'
+  id  21  sim 0.16  real: '..love u lot..'  model: "I'm sending you a gift card. Click here to claim it: http://bit.ly/3xY"
+  id  22  sim 0.17  real: ' grand prix?'  model: 'You still at'
+  id  23  sim 0.27  real: 'ing you. Yes, i was. Shopping that is'  model: 'Only just got this message, not ignor'
+  id  24  sim 0.33  real: 'e in theKingshead come down if you canlove Nic\\""'  model: 'Petey boy whereare you me and all your friendsar'
+  id  25  sim 0.16  real: "asda counts as celebration but thats what i'm doing!"  model: "All done, all handed in. Don't know if mega shop in"
+  id  26  sim 0.32  real: 'an and scream :)'  model: 'get ready to mo'
+  id  27  sim 0.25  real: ' to know how much will it sell for. If i can raise the dough for it ho'  model: "There's someone here that has a year <#> toyota camry like mr olayiwol"
+  id  28  sim 0.13  real: ' How are you?'  model: 'Good evening! Your package has been delivered. Please confirm receipt '
+  id  29  sim 0.21  real: 'wn After lot of hesitation n lookin around silently she said THE! inth'  model: 'In xam hall boy asked girl Tell me the starting term for dis answer I '
+  id  30  sim 0.24  real: 'week initiate now bid now 08718738034'  model: 'claim yours now: http://bit.ly/3xY7zWp'
+  id  31  sim 0.18  real: ' forgiven :)'  model: 'Lol ok your'
+  id  32  sim 0.23  real: 'ur area 09099726553 reply promised CARLIE x Calls£1/minMobsmore LKPOBO'  model: 'u r a nice person'
+  id  33  sim 0.22  real: 'es on messenger lik you r sending me'  model: 'X course it 2yrs. Just so her messag'
+  id  34  sim 0.20  real: 'te the form now. This offer is last chance and expires midnight. Follo'  model: 'ment your account now at www.securelink.com/verify'
+  id  35  sim 0.16  real: ' there is an urgent message look for you'  model: 'delight yell 08712402578 immediately as you have won a free trip to Pa'
+  id  36  sim 0.16  real: "e lesson first? I will join you. I'm only reaching tp mrt"  model: 'ing dinner tonight?'
+  id  37  sim 0.17  real: 'll 09071512433 b4 050703 t&csbcm4235wc1n3xx. callcost 150ppm mobilesva'  model: "nce. Reply YES to claim your prize now! Don't miss out!"
+  id  38  sim 0.38  real: '..and surfing'  model: 'Just sleeping'
+  id  39  sim 0.29  real: ' to have subtoitles'  model: 'Is avatar supposed to be a picture or a name?'
+  id  40  sim 0.21  real: 'baby oil... What is your fave position?'  model: 'I love to give massages. I use lots of'
+  id  41  sim 0.21  real: 'in, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT'  model: 'U were outbid by simonwatson5120 on the Shinco DVD Plyr. 2 bid aga'
+  id  42  sim 0.43  real: 'ide your account number to process the total. This deal is available t'  model: 'ide your bank account details at this link: http://bit.ly/3xY7zWp'
+  id  43  sim 0.12  real: 'd and restore access. Enter your verification code to continue. Regard'  model: 'rd. Click here: http://www.securelink.com/reset'
+  id  44  sim 0.27  real: 'nnouncement. Calnumber 0800 542 0826 now!'  model: 'account with us. Please call 1-800-FLOWERS to speak to a representativ'
+  id  45  sim 0.31  real: 'asking him about practicum links and keep your ears open and all the b'  model: "I hope you that's the result of being consistently intelligent and kin"
+  id  46  sim 0.30  real: 's! Have a great day!'  model: 'You have won a free gift! Click here to claim your prize now!'
+  id  47  sim 0.25  real: 'e the form now. This offer is time sensitive and expires midnight. Fol'  model: 'e your subscription now at www.securelink.com/verify'
+  id  48  sim 0.06  real: 'nd the cricket ground. Gimme ring when ur closeby see you tuesday.'  model: 'Behi'
+  id  49  sim 0.21  real: 'swing by, need somebody to get the door for me'  model: "and I'll pick you up."
+  id  50  sim 0.18  real: 'elf before <DECIMAL> or refund the bill'  model: 'You please give us connection today its'
+
+Contamination check on the 50 human-subset messages. Model gemma4:e4b, temperature 0, continuation capped at 120 tokens.
+Run: 2026-12-01 14:17
+Similarity = difflib ratio between the model's continuation and the real second half (1.0 = identical). A request Ollama aborted (e.g. the model repeating itself) counts as 0.
+
+Wrote C:\Users\ender\OneDrive\Documents\Kirill\Uni\YEAR2\CSC211\csc211-env\verification-of-responses\data\results\llm\contamination.txt

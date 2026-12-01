@@ -1,0 +1,47 @@
+LLM approach: gemma4:e4b, prompt v3, temperature 0. Positive class = spam.
+Run: 2026-12-01 16:17
+
+===== Test set: 1504 messages (spam: 557, ham: 947) =====
+               pred spam  pred ham
+  actual spam        539        18
+   actual ham         29       918
+Accuracy          : 0.9688   95% CI [0.959, 0.976]
+Precision         : 0.9489
+Recall            : 0.9677   95% CI [0.949, 0.979]
+Specificity       : 0.9694   95% CI [0.956, 0.979]
+F1 score          : 0.9582   95% CI [0.946, 0.970] (bootstrap)
+Balanced accuracy : 0.9685
+Invalid           : 0   (counted as wrong)
+Time              : 0.28 s per message
+Prompt            : 395 tokens on average (num_ctx = 8192)
+
+===== Human subset (50 test messages): 50 messages (spam: 19, ham: 31) =====
+               pred spam  pred ham
+  actual spam         19         0
+   actual ham          2        29
+Accuracy          : 0.9600   95% CI [0.865, 0.989]
+Precision         : 0.9048
+Recall            : 1.0000   95% CI [0.832, 1.000]
+Specificity       : 0.9355   95% CI [0.793, 0.982]
+F1 score          : 0.9500   95% CI [0.865, 1.000] (bootstrap)
+Balanced accuracy : 0.9677
+Invalid           : 0   (counted as wrong)
+Time              : 0.27 s per message
+Prompt            : 399 tokens on average (num_ctx = 8192)
+
+Example mistakes below are from the test set, for the failure analysis.
+
+===== False positives (ham called spam): 29 in total, 5 random examples =====
+  I wnt to buy a BMW car urgently..its vry urgent.but hv a shortage of 2 Lacs.there is no source to arrange this amount.
+  Life style garments account no please.
+  Save yourself the stress. If the person has a dorm account, just send your account details and the money will be sent to you.
+  PICK UR FONE UP NOW U DUMB?
+  Yeah, that's fine! It's £6 to get in, is that ok?
+
+===== False negatives (spam called ham): 18 in total, 5 random examples =====
+  Latest News! Police station toilet stolen, cops have nothing to go on!
+  the current head bid embody 151. to pause this auction send out. customer care: 08718726270
+  You will be receiving this week's Triple Echo ringtone shortly. Enjoy it!
+  hey i constitute really want to chat text hot to 69698 text file at 150pm to unsubscribe text stop 69698
+  We have received a request from you for purchasing Paytm Payments Bank FASTag. Total amount to be paid is Rs 250/- (Tag Cost Rs. 100 Security Deposit Rs. 0, Thr
+

@@ -1,0 +1,44 @@
+Final evaluation. Run: 2026-12-01 16:20
+
+===== Full test set: 1504 messages (spam: 557, ham: 947) (positive class = spam) =====
+Approach                     n     Acc    Prec  Recall      F1    Spec  BalAcc     FPR     FNR    TP    FP    TN    FN  Inv
+---------------------------------------------------------------------------------------------------------------------------
+Symbolic                  1504  0.7620  0.7433  0.5458  0.6294  0.8891  0.7175  0.1109  0.4542   304   105   842   253    0
+Deep learning             1504  0.9807  0.9871  0.9605  0.9736  0.9926  0.9766  0.0074  0.0395   535     7   940    22    0
+LLM                       1504  0.9688  0.9489  0.9677  0.9582  0.9694  0.9685  0.0306  0.0323   539    29   918    18    0
+
+===== Human evaluation subset: 50 messages (spam: 19, ham: 31) (positive class = spam) =====
+Approach                     n     Acc    Prec  Recall      F1    Spec  BalAcc     FPR     FNR    TP    FP    TN    FN  Inv
+---------------------------------------------------------------------------------------------------------------------------
+Human (Kirill)              50  0.8600  0.9286  0.6842  0.7879  0.9677  0.8260  0.0323  0.3158    13     1    30     6    0
+Symbolic                    50  0.7000  0.6429  0.4737  0.5455  0.8387  0.6562  0.1613  0.5263     9     5    26    10    0
+Deep learning               50  1.0000  1.0000  1.0000  1.0000  1.0000  1.0000  0.0000  0.0000    19     0    31     0    0
+LLM                         50  0.9600  0.9048  1.0000  0.9500  0.9355  0.9677  0.0645  0.0000    19     2    29     0    0
+
+----- Full test set (n=1504): 95% intervals (Wilson; F1 = bootstrap, 2000 resamples) -----
+Approach                                Accuracy                  Recall             Specificity                      F1
+Symbolic                    0.762 [0.740, 0.783]    0.546 [0.504, 0.587]    0.889 [0.868, 0.908]    0.629 [0.594, 0.663]
+Deep learning               0.981 [0.972, 0.987]    0.961 [0.941, 0.974]    0.993 [0.985, 0.996]    0.974 [0.964, 0.983]
+LLM                         0.969 [0.959, 0.976]    0.968 [0.949, 0.979]    0.969 [0.956, 0.979]    0.958 [0.946, 0.970]
+
+----- Full test set (n=1504): pairwise exact McNemar test -----
+A                       B                         only A right  only B right     p-value
+Symbolic                Deep learning                       15           344     2.1e-82
+Symbolic                LLM                                 22           333     1.7e-72
+Deep learning           LLM                                 40            22        0.03
+
+----- Human subset (n=50): 95% intervals (Wilson; F1 = bootstrap, 2000 resamples) -----
+Approach                                Accuracy                  Recall             Specificity                      F1
+Human (Kirill)              0.860 [0.738, 0.930]    0.684 [0.460, 0.846]    0.968 [0.838, 0.994]    0.788 [0.588, 0.923]
+Symbolic                    0.700 [0.562, 0.809]    0.474 [0.273, 0.683]    0.839 [0.674, 0.929]    0.545 [0.308, 0.727]
+Deep learning               1.000 [0.929, 1.000]    1.000 [0.832, 1.000]    1.000 [0.890, 1.000]    1.000 [1.000, 1.000]
+LLM                         0.960 [0.865, 0.989]    1.000 [0.832, 1.000]    0.935 [0.793, 0.982]    0.950 [0.857, 1.000]
+
+----- Human subset (n=50): pairwise exact McNemar test -----
+A                       B                         only A right  only B right     p-value
+Human (Kirill)          Symbolic                            10             2       0.039
+Human (Kirill)          Deep learning                        0             7       0.016
+Human (Kirill)          LLM                                  2             7        0.18
+Symbolic                Deep learning                        0            15     6.1e-05
+Symbolic                LLM                                  2            15      0.0023
+Deep learning           LLM                                  2             0         0.5

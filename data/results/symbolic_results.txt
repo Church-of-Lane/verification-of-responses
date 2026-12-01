@@ -1,0 +1,67 @@
+Symbolic approach (rules in symbolic.py, spam-word threshold 4, caps-word threshold 3). Positive class = spam.
+Run: 2026-12-01 13:37
+
+===== Validation set (development): 1503 messages (spam: 557, ham: 946) =====
+               pred spam  pred ham
+  actual spam        275       282
+   actual ham        107       839
+Accuracy          : 0.7412   95% CI [0.718, 0.763]
+Precision         : 0.7199
+Recall            : 0.4937   95% CI [0.452, 0.535]
+Specificity       : 0.8869   95% CI [0.865, 0.906]
+F1 score          : 0.5857   95% CI [0.548, 0.623] (bootstrap)
+Balanced accuracy : 0.6903
+Time              : 129.9 microseconds per message
+
+===== Test set: 1504 messages (spam: 557, ham: 947) =====
+               pred spam  pred ham
+  actual spam        304       253
+   actual ham        105       842
+Accuracy          : 0.7620   95% CI [0.740, 0.783]
+Precision         : 0.7433
+Recall            : 0.5458   95% CI [0.504, 0.587]
+Specificity       : 0.8891   95% CI [0.868, 0.908]
+F1 score          : 0.6294   95% CI [0.594, 0.663] (bootstrap)
+Balanced accuracy : 0.7175
+Time              : 136.2 microseconds per message
+
+===== Human subset (50 test messages): 50 messages (spam: 19, ham: 31) =====
+               pred spam  pred ham
+  actual spam          9        10
+   actual ham          5        26
+Accuracy          : 0.7000   95% CI [0.562, 0.809]
+Precision         : 0.6429
+Recall            : 0.4737   95% CI [0.273, 0.683]
+Specificity       : 0.8387   95% CI [0.674, 0.929]
+F1 score          : 0.5455   95% CI [0.308, 0.727] (bootstrap)
+Balanced accuracy : 0.6562
+Time              : 171.9 microseconds per message
+
+===== Rule breakdown on the validation set (use this one for rule changes) (first rule that fires decides) =====
+no rule (ham)   decides  1121 messages, correct   839 (74.8%)
+rule 1          decides   282 messages, correct   238 (84.4%)
+rule 2          decides    56 messages, correct    13 (23.2%)
+rule 3          decides    44 messages, correct    24 (54.5%)
+
+===== Rule breakdown on the test set (reporting only, not for tuning) (first rule that fires decides) =====
+no rule (ham)   decides  1095 messages, correct   842 (76.9%)
+rule 1          decides   314 messages, correct   272 (86.6%)
+rule 2          decides    39 messages, correct     7 (17.9%)
+rule 3          decides    56 messages, correct    25 (44.6%)
+
+Example mistakes below are from the test set, for the failure analysis.
+
+===== False positives (ham called spam): 105 in total, 5 random examples =====
+  [rule 2: 2 exclamation marks]  It,,s a taxt massage....tie-pos argh ok! Lool!
+  [rule 1: 4 spam-word matches (>= 4)]  K will do, addie & I are doing some art so I'll be here when you get home
+  [rule 3: 27 all-caps words ['HI', 'DARLIN', 'HOPE', 'YOU', 'HAD']]  HI DARLIN I HOPE YOU HAD A NICE NIGHT I WISH I HAD COME CANT WAIT TO SEE YOU LOVE FRAN PS I WANT DIRTY ANAL SEX AND I WANT A 10 MAN GANG BANG
+  [rule 3: 4 all-caps words ['GOODMORNING', 'HAVE', 'SMILEY', 'SUNDAY..:)']]  A pure hearted person can have a wonderful smile that makes even his/her enemies to feel guilty for being an enemy.. So catch the world with your smile..:) GOOD
+  [rule 2: 4 exclamation marks]  I‰Û÷m parked next to a MINI!!!! When are you coming in today do you think?
+
+===== False negatives (spam called ham): 253 in total, 5 random examples =====
+  [no rule fired (3 spam-word matches)]  To cancel this order you should visit http/aetacms.com/.cas/auo.html/redirect-aopis.it�to review your details. if you need additional help, contact Apple Suppor
+  [no rule fired (2 spam-word matches)]  This msg is for your mobile content order It has been resent as previous attempt failed due to network error Queries to customersqueries@netvision.uk.com
+  [no rule fired (1 spam-word matches)]  the current leading bid be 151. to break this auction institutionalize out. customer care: 08718726270
+  [no rule fired (3 spam-word matches)]  Hello, we detected a security alert on your account. To authenticate access, please update your information. Your account may be restricted until you reactivate
+  [no rule fired (3 spam-word matches)]  In the Open Lucky Draw Contest And You Are The Winner 0f Tata Saafari (12,60000). Contact-997330199 -2294871295. More Information https://bit.ly/32ZwcQ5
+

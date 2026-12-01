@@ -1,16 +1,36 @@
+"""Symbolic (rule-based) spam detector.
+
+    python symbolic.py                 # predicts the message in data/sample.csv
+    python symbolic.py "some text"     # predicts the given text
+    python symbolic.py --eval          # scores val, test and the human subset
+
+--eval writes (in data/results/)
+    symbolic_eval.csv     label,text   predictions for the full test set, same order as ground_truth.csv
+    symbolic_results.txt  metrics with 95% intervals, confusion matrices, rule breakdown
+                          (val for rule changes, test for reporting), timing and example test mistakes
+
+Rules, checked in order (the first one that fires decides "spam"; otherwise "ham"):
+    1) the message contains SPAM_WORDS phrases at least SPAM_WORD_THRESHOLD times in total
+       (case-insensitive substring counts)
+    2) the message contains more than one "!"
+    3) the message contains at least CAPS_WORD_THRESHOLD all-caps words of 2+ characters
+"""
+import argparse
 import csv
+import random
+import sys
+import time
+from collections import Counter
+from datetime import datetime
 from pathlib import Path
-import pandas as pd
 
-TRAIN_PATH = Path(__file__).resolve().parents[2] / "data" / "ground_truth.csv"
-EVAL_PATH = Path(__file__).resolve().parents[2] / "data" / "symbolic_eval.csv"
-HUMAN_PATH = Path(__file__).resolve().parents[2] / "data" / "human.csv"
-HUMAN_EVAL_PATH = Path(__file__).resolve().parents[2] / "data" / "human_symbolic_eval.csv"
-HUMAN_ORIGIN_PATH = Path(__file__).resolve().parents[2] / "data" / "human_datasheet_origin.xlsx"
-HUMAN_KIRILL_PATH = Path(__file__).resolve().parents[2] / "data" / "human_datasheet_Kirill.xlsx"
-RESULT_PATH = Path(__file__).resolve().parents[2] / "python" / "algorithmicAprouch" / "result.txt"
-
-
+DATA = Path(__file__).resolve().parents[2] / "data"
+RESULTS = DATA / "results"
+SAMPLE_PATH = DATA / "sample.csv"
+N_EXAMPLES = 5
+SEED = 211
+SPAM_WORD_THRESHOLD = 4
+CAPS_WORD_THRESHOLD = 3
 
 SPAM_WORDS = [
     '0%',
@@ -684,109 +704,159 @@ SPAM_WORDS = [
 ]
 
 
-def main(data_path=TRAIN_PATH, eval_path=EVAL_PATH):
-    count_correct = 0
-    count_wrong = 0
-    count_wrong_spam = 0
-    count_wrong_ham = 0
-
-    actual_ham = 0
-    actual_spam = 0
-    
-    compare = ""
-
-    with open(data_path, encoding="utf-8") as f:
-            with open(eval_path, "w", encoding="utf-8") as f2:
-                writer = csv.writer(f2)
-                reader = csv.DictReader(f)
-                writer.writerow(["label","text"])
-                for row in reader:
-                    text = row["text"]
-                    compare = isSpam(text)
-                    writer.writerow([compare,text])
-
-                    
-    with open(data_path, encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            label = row["label"]
-            text = row["text"]
-            compare = isSpam(text)
-            if compare == label: count_correct+=1
-            else:
-                count_wrong+=1
-                if label == "spam":count_wrong_spam+=1
-                else:count_wrong_ham+=1
-    with open(data_path, encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                label = row["label"]
-                if "spam" == label: actual_spam+=1
-                else:
-                    actual_ham+=1
-
-    return [count_correct,count_wrong,count_wrong_spam,count_wrong_ham,actual_ham,actual_spam]
-
-def forHuman():
-    # Kirill's labels vs the true labels, same 20 messages in the same order
-    origin = pd.read_excel(HUMAN_ORIGIN_PATH)
-    kirill = pd.read_excel(HUMAN_KIRILL_PATH)
-    count_correct = 0
-    count_wrong = 0
-    count_wrong_spam = 0
-    count_wrong_ham = 0
-
-    actual_ham = 0
-    actual_spam = 0
-
-    for label, guess in zip(origin["label"], kirill["label"]):
-        label = str(label).strip().lower()
-        guess = str(guess).strip().lower()
-        if label == "spam": actual_spam+=1
-        else: actual_ham+=1
-        if guess == label: count_correct+=1
-        else:
-            count_wrong+=1
-            if label == "spam":count_wrong_spam+=1
-            else:count_wrong_ham+=1
-
-    return [count_correct,count_wrong,count_wrong_spam,count_wrong_ham,actual_ham,actual_spam]
-
-def forHumanSet():
-    return main(HUMAN_PATH, HUMAN_EVAL_PATH)
-
-def isSpam(str_):
-    count = 0
-    copy = str_
-    for word in SPAM_WORDS:
-        count += copy.lower().count(word.lower())
-    if count >= 4: return "spam"
-    count = 0
-    copy = str_
-    if copy.count("!")>1: return "spam"
-    if has_caps_word(copy):return "spam"
-    return "ham"
-
-def has_caps_word(text):
-    for word in text.split():
-        if word.isupper() and len(word) > 1:
-            return True
-    return False
+def spam_word_count(text):
+    lower = text.lower()
+    return sum(lower.count(word.lower()) for word in SPAM_WORDS)
 
 
-'''
-Rules
-1) if count of spam words in sentence >= 4
-2) If there is caps in sentence
-3) If they use more then ONE "!"
-""
+def caps_words(text):
+    """All-caps words of 2+ characters (e.g. FREE, URGENT, TXT)."""
+    return [word for word in text.split() if word.isupper() and len(word) > 1]
+
+
+def classify(text):
+    """(label, reason): reason names the rule that fired, or why none did."""
+    count = spam_word_count(text)
+    if count >= SPAM_WORD_THRESHOLD:
+        return "spam", f"rule 1: {count} spam-word matches (>= {SPAM_WORD_THRESHOLD})"
+    if text.count("!") > 1:
+        return "spam", f"rule 2: {text.count('!')} exclamation marks"
+    caps = caps_words(text)
+    if len(caps) >= CAPS_WORD_THRESHOLD:
+        return "spam", f"rule 3: {len(caps)} all-caps words {caps[:5]}"
+    return "ham", f"no rule fired ({count} spam-word matches)"
+
+
+def isSpam(text):
+    """Label only ("spam" or "ham")."""
+    return classify(text)[0]
 
 
 
+# ---------------------------------------------------------------- evaluation (--eval)
 
-'''
+def read(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return [(r["label"], r["text"]) for r in csv.DictReader(f)]
+
+
+def run(rows):
+    """Predictions, rule reasons and seconds per message."""
+    start = time.perf_counter()
+    out = [classify(text) for _, text in rows]
+    seconds = (time.perf_counter() - start) / len(rows)
+    return [label for label, _ in out], [reason for _, reason in out], seconds
+
+
+def report(title, rows, preds, seconds):
+    labels = [label for label, _ in rows]
+    m = metrics(labels, preds)
+    acc = wilson(m["TP"] + m["TN"], m["n"])
+    rec = wilson(m["TP"], m["TP"] + m["FN"])
+    spec = wilson(m["TN"], m["TN"] + m["FP"])
+    f1 = bootstrap_f1(labels, preds)
+    return [f"===== {title}: {m['n']} messages (spam: {labels.count('spam')}, ham: {labels.count('ham')}) =====",
+            "               pred spam  pred ham",
+            f"  actual spam  {m['TP']:>9}  {m['FN']:>8}",
+            f"   actual ham  {m['FP']:>9}  {m['TN']:>8}",
+            f"Accuracy          : {m['accuracy']:.4f}   95% CI [{acc[0]:.3f}, {acc[1]:.3f}]",
+            f"Precision         : {m['precision']:.4f}",
+            f"Recall            : {m['recall']:.4f}   95% CI [{rec[0]:.3f}, {rec[1]:.3f}]",
+            f"Specificity       : {m['specificity']:.4f}   95% CI [{spec[0]:.3f}, {spec[1]:.3f}]",
+            f"F1 score          : {m['f1']:.4f}   95% CI [{f1[0]:.3f}, {f1[1]:.3f}] (bootstrap)",
+            f"Balanced accuracy : {m['balanced_acc']:.4f}",
+            f"Time              : {seconds * 1e6:.1f} microseconds per message",
+            ""]
+
+
+def rule_breakdown(title, rows, preds, reasons):
+    """How often each rule decides, and how often it is right when it does."""
+    out = [f"===== Rule breakdown on the {title} (first rule that fires decides) ====="]
+    fired = Counter()
+    right = Counter()
+    for (label, _), pred, reason in zip(rows, preds, reasons):
+        rule = reason.split(":")[0] if reason.startswith("rule") else "no rule (ham)"
+        fired[rule] += 1
+        right[rule] += pred == label
+    for rule in sorted(fired):
+        out.append(f"{rule:<15} decides {fired[rule]:>5} messages, correct {right[rule]:>5} "
+                   f"({right[rule] / fired[rule]:.1%})")
+    out.append("")
+    return out
+
+
+def examples(rows, preds, reasons):
+    """A few random false positives and false negatives with the rule that decided."""
+    rng = random.Random(SEED)
+    out = []
+    for kind, true, pred in (("False positives (ham called spam)", "ham", "spam"),
+                             ("False negatives (spam called ham)", "spam", "ham")):
+        idx = [i for i, (l, _) in enumerate(rows) if l == true and preds[i] == pred]
+        out.append(f"===== {kind}: {len(idx)} in total, {min(N_EXAMPLES, len(idx))} random examples =====")
+        for i in sorted(rng.sample(idx, min(N_EXAMPLES, len(idx)))):
+            out.append(f"  [{reasons[i]}]  {rows[i][1][:160]}")
+        out.append("")
+    return out
+
+
+def evaluate():
+    """Score val, test and the human subset; write symbolic_eval.csv and symbolic_results.txt."""
+    global metrics, wilson, bootstrap_f1
+    from eval import bootstrap_f1, metrics, wilson     # same metric code as the final evaluation
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    val = read(DATA / "val.csv")
+    test = read(DATA / "ground_truth.csv")
+    with open(DATA / "human.csv", newline="", encoding="utf-8") as f:
+        human = [(r["label"], r["text"]) for r in csv.DictReader(f)]
+
+    val_preds, val_reasons, val_s = run(val)
+    test_preds, test_reasons, test_s = run(test)
+    human_preds, _, human_s = run(human)
+
+    with open(RESULTS / "symbolic_eval.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["label", "text"])
+        w.writerows(zip(test_preds, (text for _, text in test)))
+
+    out = [f"Symbolic approach (rules in symbolic.py, spam-word threshold {SPAM_WORD_THRESHOLD}, "
+           f"caps-word threshold {CAPS_WORD_THRESHOLD}). Positive class = spam.",
+           f"Run: {datetime.now():%Y-%m-%d %H:%M}", ""]
+    out += report("Validation set (development)", val, val_preds, val_s)
+    out += report("Test set", test, test_preds, test_s)
+    out += report("Human subset (50 test messages)", human, human_preds, human_s)
+    out += rule_breakdown("validation set (use this one for rule changes)", val, val_preds, val_reasons)
+    out += rule_breakdown("test set (reporting only, not for tuning)", test, test_preds, test_reasons)
+    out += ["Example mistakes below are from the test set, for the failure analysis.", ""]
+    out += examples(test, test_preds, test_reasons)
+
+    text = "\n".join(out)
+    (RESULTS / "symbolic_results.txt").write_text(text + "\n", encoding="utf-8")
+    sys.stdout.reconfigure(errors="replace")      # some messages contain characters the console can't show
+    print(text)
+    print(f"Wrote {RESULTS / 'symbolic_eval.csv'} and {RESULTS / 'symbolic_results.txt'}")
+
+
+
+def predict_one(text=None):
+    """Print the prediction for the given text, or for the message in sample.csv."""
+    truth = None
+    if text is None:
+        with open(SAMPLE_PATH, newline="", encoding="utf-8") as f:
+            row = next(csv.DictReader(f))
+        text, truth = row["text"], row["label"]
+    label, reason = classify(text)
+    print(f"Message   : {text}")
+    print(f"Prediction: {label}   ({reason})")
+    if truth is not None:
+        print(f"True label: {truth}")
 
 
 if __name__ == "__main__":
-    print("count_correct, count_wrong, count_wrong_spam(FN), count_wrong_ham(FP), actual_ham, actual_spam")
-    main()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("text", nargs="*", help="message to classify (default: data/sample.csv)")
+    ap.add_argument("--eval", action="store_true", help="score val, test and the human subset")
+    args = ap.parse_args()
+    if args.eval:
+        evaluate()
+    else:
+        predict_one(" ".join(args.text) if args.text else None)

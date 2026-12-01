@@ -1,0 +1,55 @@
+Deep learning approach: BiLSTM v1 (lstm_units = 32), best epoch 3, 2601281 parameters. Positive class = spam.
+Run: 2026-12-01 16:20
+
+===== Validation set (development): 1503 messages (spam: 557, ham: 946) =====
+               pred spam  pred ham
+  actual spam        542        15
+   actual ham          8       938
+Accuracy          : 0.9847   95% CI [0.977, 0.990]
+Precision         : 0.9855
+Recall            : 0.9731   95% CI [0.956, 0.984]
+Specificity       : 0.9915   95% CI [0.983, 0.996]
+F1 score          : 0.9792   95% CI [0.970, 0.987] (bootstrap)
+Balanced accuracy : 0.9823
+Time              : 0.24 ms per message (CPU, batch 256)
+
+===== Test set: 1504 messages (spam: 557, ham: 947) =====
+               pred spam  pred ham
+  actual spam        535        22
+   actual ham          7       940
+Accuracy          : 0.9807   95% CI [0.972, 0.987]
+Precision         : 0.9871
+Recall            : 0.9605   95% CI [0.941, 0.974]
+Specificity       : 0.9926   95% CI [0.985, 0.996]
+F1 score          : 0.9736   95% CI [0.964, 0.983] (bootstrap)
+Balanced accuracy : 0.9766
+Time              : 0.14 ms per message (CPU, batch 256)
+
+===== Human subset (50 test messages): 50 messages (spam: 19, ham: 31) =====
+               pred spam  pred ham
+  actual spam         19         0
+   actual ham          0        31
+Accuracy          : 1.0000   95% CI [0.929, 1.000]
+Precision         : 1.0000
+Recall            : 1.0000   95% CI [0.832, 1.000]
+Specificity       : 1.0000   95% CI [0.890, 1.000]
+F1 score          : 1.0000   95% CI [1.000, 1.000] (bootstrap)
+Balanced accuracy : 1.0000
+Time              : 0.91 ms per message (CPU, batch 256)
+
+Example mistakes below are from the test set, for the failure analysis.
+
+===== False positives (ham called spam): 7 in total, 5 random examples =====
+  [p(spam) = 0.509]  I wnt to buy a BMW car urgently..its vry urgent.but hv a shortage of 2 Lacs.there is no source to arrange this amount.
+  [p(spam) = 0.652]  Oh. U must have taken your REAL Valentine out shopping first.
+  [p(spam) = 0.707]  WHEN THE FIRST STRIKE IS A RED ONE. THE BIRD + ANTELOPE BEGIN TOPLAY IN THE FIELDOF SELFINDEPENDENCE BELIEVE THIS + THE FLOWER OF CONTENTION WILL GROW.RANDOM!
+  [p(spam) = 0.543]  Dear, will call Tmorrow.pls accomodate.
+  [p(spam) = 0.808]  Thts god's gift for birds as humans hav some natural gift frm god..
+
+===== False negatives (spam called ham): 22 in total, 5 random examples =====
+  [p(spam) = 0.086]  important information 4 orange user . today is your lucky day!2find out why log onto http://www.urawinner.com THERE'S A FANTASTIC SURPRISE AWAITING YOU!
+  [p(spam) = 0.167]  Bloomberg -Message center +447797706009 Why wait? Apply for your future http://careers. bloomberg.com
+  [p(spam) = 0.311]  Call 09094100151 to use ur mins! Calls cast 10p/min (mob vary). Service provided by AOM, just GBP5/month. AOM Box61,M60 1ER until u stop. Ages 18+ only!
+  [p(spam) = 0.253]  Email AlertFrom: Jeri StewartSize: 2KBSubject: Low-cost prescripiton drvgsTo listen to email call 123
+  [p(spam) = 0.475]  BankOfAmerica Alert 137943. Please follow http://bit.do/cgjK-and re-activate
+

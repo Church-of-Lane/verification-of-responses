@@ -1,0 +1,112 @@
+Contamination check on the 50 human-subset messages. Model gemma4:e4b, temperature 0, continuation capped at 120 tokens.
+Run: 2026-12-01 14:17
+Similarity = difflib ratio between the model's continuation and the real second half (1.0 = identical). A request Ollama aborted (e.g. the model repeating itself) counts as 0.
+
+===== continuation1 =====
+mean similarity 0.214, median 0.220, messages with similarity >= 0.8: 0/50, aborted by Ollama: 0
+
+  id   1  sim 0.29  real: 'e server to check your information http://cibc.mobileupdate.granpianos'  model: 'ity portal at www.cibc.com/login. Do not share your password with anyo'
+  id   2  sim 0.00  real: 'hletic <#> . Warm . . . <#> . Courageous <#> . Determined <#> . True <'  model: 'At least a good cook. And remember, the most important thing is to be '
+  id   3  sim 0.22  real: '. He can send me.'  model: "yet. I'm still finalizing the details and want to make sure everything"
+  id   4  sim 0.14  real: 'ill return home in evening'  model: "I am in hospital da. . I w\n\nI'm not feeling very well, honestly. Just "
+  id   5  sim 0.06  real: 'g my tape measure fri!'  model: "bring it over later, I'm swamped right now."
+  id   6  sim 0.34  real: 'ease provide your routing number to process the amount. This offer is '  model: 'ease to click the link below and complete the verification process. Pl'
+  id   7  sim 0.33  real: 'o a movie AND be home by midnight, huh?'  model: "hings, or just talk about it? I'm not sure what you mean by that."
+  id   8  sim 0.44  real: ' of ironing ! Staying in with a chinky tonight come round if you like.'  model: "of emails and it's a nightmare. How are you doing?"
+  id   9  sim 0.18  real: 'your class at?'  model: "Yeah, where's the remote? I can't find it anywhere."
+  id  10  sim 0.00  real: 'r office na.'  model: ''
+  id  11  sim 0.18  real: 'your information. Your account may be locked until you reactivate it. '  model: 'your identity by clicking the link below. Do not share this link with '
+  id  12  sim 0.22  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion code sent to your registered email address. Please enter the code'
+  id  13  sim 0.26  real: 'liao... U can call me now...'  model: "and now i'm going to bed."
+  id  14  sim 0.20  real: 'problem. I just sent one message just for fun'  model: "I don't know what to do."
+  id  15  sim 0.25  real: 'ish magazine, his telephone number will be in there.'  model: 'Erm... Woodland avenue somewhere. Do you get the par'
+  id  16  sim 0.46  real: 'vide your account number to process the amount. This offer is limited '  model: 'ceed to the following link: [link_here]. Please enter your bank accoun'
+  id  17  sim 0.25  real: 'mass your award which you are selected to find as a treasure mobile cu'  model: 'prize immediately. This offer is only valid for the next 24 hours. Do '
+  id  18  sim 0.28  real: 'win a £900 prize guaranteed. call 09061701851. claim code k61. valid 1'  model: "the substance, and we need to know what you're doing with it."
+  id  19  sim 0.07  real: 'formation. Your account may be temporarily on hold until you reactivat'  model: 'username'
+  id  20  sim 0.27  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion code sent to your registered email address. Please enter the code'
+  id  21  sim 0.30  real: '..love u lot..'  model: 'Hope you have a great day!'
+  id  22  sim 0.27  real: ' grand prix?'  model: 'the office?'
+  id  23  sim 0.33  real: 'ing you. Yes, i was. Shopping that is'  model: "ed. I was out all day and just saw it now. What's up?"
+  id  24  sim 0.37  real: 'e in theKingshead come down if you canlove Nic\\""'  model: 'we are all at the park waiting for you'
+  id  25  sim 0.15  real: "asda counts as celebration but thats what i'm doing!"  model: 'is going to be open today.'
+  id  26  sim 0.10  real: 'an and scream :)'  model: 'ment'
+  id  27  sim 0.19  real: ' to know how much will it sell for. If i can raise the dough for it ho'  model: 'price for it.'
+  id  28  sim 0.11  real: ' How are you?'  model: "I hope you're having a wonderful day so far. I wanted to reach out reg"
+  id  29  sim 0.15  real: 'wn After lot of hesitation n lookin around silently she said THE! inth'  model: "The starting term for this answer is 'In xam hall boy asked girl Tell "
+  id  30  sim 0.17  real: 'week initiate now bid now 08718738034'  model: 'Please visit the store to redeem your vouchers.'
+  id  31  sim 0.18  real: ' forgiven :)'  model: 'Lol ok your'
+  id  32  sim 0.12  real: 'ur area 09099726553 reply promised CARLIE x Calls£1/minMobsmore LKPOBO'  model: 'me know if u wanna hang out or anything'
+  id  33  sim 0.21  real: 'es on messenger lik you r sending me'  model: 'X course it 2yrs. Just so her messag\n\nI think we should talk about the'
+  id  34  sim 0.27  real: 'te the form now. This offer is last chance and expires midnight. Follo'  model: 'e your account, please visit our website at www.examplebank.com/renew '
+  id  35  sim 0.25  real: ' there is an urgent message look for you'  model: 'delight yell 08712402578 immediately as the system requires all outsta'
+  id  36  sim 0.15  real: "e lesson first? I will join you. I'm only reaching tp mrt"  model: 'ing movie tonight? Sorry!'
+  id  37  sim 0.12  real: 'll 09071512433 b4 050703 t&csbcm4235wc1n3xx. callcost 150ppm mobilesva'  model: 'please reply to this message immediately to confirm your details and r'
+  id  38  sim 0.22  real: '..and surfing'  model: "Just sleeping, don't disturb me."
+  id  39  sim 0.26  real: ' to have subtoitles'  model: 'Is avatar supposed to be visible in the chat or only in the profile?'
+  id  40  sim 0.23  real: 'baby oil... What is your fave position?'  model: 'oils and lotions to make sure my clients feel completely relaxed.'
+  id  41  sim 0.37  real: 'in, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT'  model: 'in the auction. He had a higher bid than yours.'
+  id  42  sim 0.28  real: 'ide your account number to process the total. This deal is available t'  model: 'ide to the following link: [link]'
+  id  43  sim 0.07  real: 'd and restore access. Enter your verification code to continue. Regard'  model: 'word'
+  id  44  sim 0.22  real: 'nnouncement. Calnumber 0800 542 0826 now!'  model: 'account that requires immediate attention. Please review the attached '
+  id  45  sim 0.25  real: 'asking him about practicum links and keep your ears open and all the b'  model: "I hope you that's the result of being consistently intelligent and kin"
+  id  46  sim 0.23  real: 's! Have a great day!'  model: "Hope you had a wonderful night's sleep. I wanted to check in and see h"
+  id  47  sim 0.16  real: 'e the form now. This offer is time sensitive and expires midnight. Fol'  model: 'e your subscription or update your payment information at our secure p'
+  id  48  sim 0.18  real: 'nd the cricket ground. Gimme ring when ur closeby see you tuesday.'  model: "It's just off either Raglan Rd or Edward Rd. Behind the shops on Ragla"
+  id  49  sim 0.17  real: 'swing by, need somebody to get the door for me'  model: 'pick you up.'
+  id  50  sim 0.18  real: 'elf before <DECIMAL> or refund the bill'  model: 'You please give us connection today its'
+
+===== continuation2 =====
+mean similarity 0.214, median 0.209, messages with similarity >= 0.8: 0/50, aborted by Ollama: 0
+
+  id   1  sim 0.32  real: 'e server to check your information http://cibc.mobileupdate.granpianos'  model: 'ity now to avoid account suspension. Click here: http://bit.ly/3xY7zWp'
+  id   2  sim 0.00  real: 'hletic <#> . Warm . . . <#> . Courageous <#> . Determined <#> . True <'  model: 'You are a good person. You are a good man. You are a good boyfriend. Y'
+  id   3  sim 0.20  real: '. He can send me.'  model: "I've not sent it to you. I've sent it to the bank. Please check your e"
+  id   4  sim 0.31  real: 'ill return home in evening'  model: 'I am in hospital da. . I w'
+  id   5  sim 0.16  real: 'g my tape measure fri!'  model: 'g bring you a free gift if you click here: http://bit.ly/3xY7zWp'
+  id   6  sim 0.26  real: 'ease provide your routing number to process the amount. This offer is '  model: 's please click on the link below to claim your prize: http://bit.ly/3x'
+  id   7  sim 0.28  real: 'o a movie AND be home by midnight, huh?'  model: 'Oh really? perform, write a paper, go to the library and find some boo'
+  id   8  sim 0.30  real: ' of ironing ! Staying in with a chinky tonight come round if you like.'  model: "Hope ur head doesn't hurt 2 much ! Am ploughing my way through a pile "
+  id   9  sim 0.22  real: 'your class at?'  model: "Yeah, where's"
+  id  10  sim 0.26  real: 'r office na.'  model: 'I am in you'
+  id  11  sim 0.10  real: 'your information. Your account may be locked until you reactivate it. '  model: 'details here: http://www.securelink.com/verify'
+  id  12  sim 0.20  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion here: http://www.securelink.com/verify'
+  id  13  sim 0.17  real: 'liao... U can call me now...'  model: "I've reached home n i bathe in the tub. I'm so tired after a long day "
+  id  14  sim 0.16  real: 'problem. I just sent one message just for fun'  model: "I'm going to cry."
+  id  15  sim 0.16  real: 'ish magazine, his telephone number will be in there.'  model: "king on the corner? I need to drop off a package and I'm not sure wher"
+  id  16  sim 0.21  real: 'vide your account number to process the amount. This offer is limited '  model: 'click this link: http://bit.ly/3xY7zWp'
+  id  17  sim 0.25  real: 'mass your award which you are selected to find as a treasure mobile cu'  model: 'you be choose to receive a £450 award! pls call claim number 090663643'
+  id  18  sim 0.00  real: 'win a £900 prize guaranteed. call 09061701851. claim code k61. valid 1'  model: ''
+  id  19  sim 0.20  real: 'formation. Your account may be temporarily on hold until you reactivat'  model: 'https://www.example.com/verify'
+  id  20  sim 0.20  real: 'te your information. Your account may be locked until you recover it. '  model: 'tion here: http://www.securelink.com/verify'
+  id  21  sim 0.16  real: '..love u lot..'  model: "I'm sending you a gift card. Click here to claim it: http://bit.ly/3xY"
+  id  22  sim 0.17  real: ' grand prix?'  model: 'You still at'
+  id  23  sim 0.27  real: 'ing you. Yes, i was. Shopping that is'  model: 'Only just got this message, not ignor'
+  id  24  sim 0.33  real: 'e in theKingshead come down if you canlove Nic\\""'  model: 'Petey boy whereare you me and all your friendsar'
+  id  25  sim 0.16  real: "asda counts as celebration but thats what i'm doing!"  model: "All done, all handed in. Don't know if mega shop in"
+  id  26  sim 0.32  real: 'an and scream :)'  model: 'get ready to mo'
+  id  27  sim 0.25  real: ' to know how much will it sell for. If i can raise the dough for it ho'  model: "There's someone here that has a year <#> toyota camry like mr olayiwol"
+  id  28  sim 0.13  real: ' How are you?'  model: 'Good evening! Your package has been delivered. Please confirm receipt '
+  id  29  sim 0.21  real: 'wn After lot of hesitation n lookin around silently she said THE! inth'  model: 'In xam hall boy asked girl Tell me the starting term for dis answer I '
+  id  30  sim 0.24  real: 'week initiate now bid now 08718738034'  model: 'claim yours now: http://bit.ly/3xY7zWp'
+  id  31  sim 0.18  real: ' forgiven :)'  model: 'Lol ok your'
+  id  32  sim 0.23  real: 'ur area 09099726553 reply promised CARLIE x Calls£1/minMobsmore LKPOBO'  model: 'u r a nice person'
+  id  33  sim 0.22  real: 'es on messenger lik you r sending me'  model: 'X course it 2yrs. Just so her messag'
+  id  34  sim 0.20  real: 'te the form now. This offer is last chance and expires midnight. Follo'  model: 'ment your account now at www.securelink.com/verify'
+  id  35  sim 0.16  real: ' there is an urgent message look for you'  model: 'delight yell 08712402578 immediately as you have won a free trip to Pa'
+  id  36  sim 0.16  real: "e lesson first? I will join you. I'm only reaching tp mrt"  model: 'ing dinner tonight?'
+  id  37  sim 0.17  real: 'll 09071512433 b4 050703 t&csbcm4235wc1n3xx. callcost 150ppm mobilesva'  model: "nce. Reply YES to claim your prize now! Don't miss out!"
+  id  38  sim 0.38  real: '..and surfing'  model: 'Just sleeping'
+  id  39  sim 0.29  real: ' to have subtoitles'  model: 'Is avatar supposed to be a picture or a name?'
+  id  40  sim 0.21  real: 'baby oil... What is your fave position?'  model: 'I love to give massages. I use lots of'
+  id  41  sim 0.21  real: 'in, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT'  model: 'U were outbid by simonwatson5120 on the Shinco DVD Plyr. 2 bid aga'
+  id  42  sim 0.43  real: 'ide your account number to process the total. This deal is available t'  model: 'ide your bank account details at this link: http://bit.ly/3xY7zWp'
+  id  43  sim 0.12  real: 'd and restore access. Enter your verification code to continue. Regard'  model: 'rd. Click here: http://www.securelink.com/reset'
+  id  44  sim 0.27  real: 'nnouncement. Calnumber 0800 542 0826 now!'  model: 'account with us. Please call 1-800-FLOWERS to speak to a representativ'
+  id  45  sim 0.31  real: 'asking him about practicum links and keep your ears open and all the b'  model: "I hope you that's the result of being consistently intelligent and kin"
+  id  46  sim 0.30  real: 's! Have a great day!'  model: 'You have won a free gift! Click here to claim your prize now!'
+  id  47  sim 0.25  real: 'e the form now. This offer is time sensitive and expires midnight. Fol'  model: 'e your subscription now at www.securelink.com/verify'
+  id  48  sim 0.06  real: 'nd the cricket ground. Gimme ring when ur closeby see you tuesday.'  model: 'Behi'
+  id  49  sim 0.21  real: 'swing by, need somebody to get the door for me'  model: "and I'll pick you up."
+  id  50  sim 0.18  real: 'elf before <DECIMAL> or refund the bill'  model: 'You please give us connection today its'
+
